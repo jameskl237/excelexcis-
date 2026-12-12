@@ -23,10 +23,10 @@ export function Archif() {
           <h2 className={styles.title}>ARCHIF</h2>
 
           <p className={styles.lead}>
-            La première solution d'archivage électronique <strong>open source</strong>{' '}
-            conçue pour les besoins africains. Développée au Cameroun par nos équipes,
-            elle couvre tout le cycle de vie documentaire — de la réception du courrier
-            à la conservation définitive.
+            La solution d'archivage électronique <strong>open source</strong> conçue au
+            Cameroun pour les besoins africains. Développée par nos équipes, elle couvre
+            tout le cycle de vie documentaire, de la réception du courrier à la
+            conservation définitive.
           </p>
 
           <ul className={styles.features}>

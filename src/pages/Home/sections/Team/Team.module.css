@@ -1,8 +1,7 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
-  text-align: center;
 }
 
 .grid > * {
@@ -10,39 +9,107 @@
 }
 
 .memberCard {
-  padding: 32px 20px;
+  padding: 28px 24px;
+  align-items: flex-start;
+  text-align: left;
 }
 
-.avatarWrap {
-  position: relative;
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  padding: 3px;
-  background: var(--gradient);
-}
-
-.avatar {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
+/* Pastille aux initiales (pas de photo : choix de confidentialité) */
+.monogram {
+  --hue-a: #2aa8ff;
+  --hue-b: #2459f0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg);
-  color: var(--text);
+  background: linear-gradient(135deg, var(--hue-a), var(--hue-b));
+  box-shadow: 0 8px 24px rgba(36, 89, 240, 0.25);
+  margin-bottom: 18px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.monogram span {
+  font-family: var(--heading);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+[data-reveal]:hover .monogram {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.monogram.archives {
+  --hue-a: #f2b45c;
+  --hue-b: #c9772a;
+  box-shadow: 0 8px 24px rgba(201, 119, 42, 0.25);
+}
+
+.monogram.process {
+  --hue-a: #3fd1a3;
+  --hue-b: #149173;
+  box-shadow: 0 8px 24px rgba(20, 145, 115, 0.25);
+}
+
+.pole {
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.pole.archives {
+  color: #d98a2b;
+  background: rgba(217, 138, 43, 0.12);
+}
+
+.pole.process {
+  color: #19a37f;
+  background: rgba(25, 163, 127, 0.12);
 }
 
 .name {
   font-size: 17px;
-  font-weight: 600;
-  margin: 0 0 4px;
+  font-weight: 700;
+  margin: 0 0 6px;
   color: var(--text-h);
+  line-height: 1.3;
 }
 
 .role {
-  font-size: 14px;
+  font-size: 14.5px;
+  color: var(--text-h);
+  opacity: 0.85;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.proof {
+  font-size: 13.5px;
   color: var(--text);
   margin: 0;
+  line-height: 1.55;
+  padding-left: 10px;
+  border-left: 2px solid var(--border-hover);
+}
+
+.linkedin {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.linkedin:hover {
+  text-decoration: underline;
 }

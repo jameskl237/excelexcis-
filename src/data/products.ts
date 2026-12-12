@@ -1,0 +1,70 @@
+// Solutions développées ou proposées par Excelcis Group.
+
+export interface Product {
+  slug: string
+  name: string
+  tagline: string
+  description: string
+  features: string[]
+  url?: string // site public ; sinon démonstration sur demande
+  domain?: string
+  icon: 'archive' | 'shop' | 'chart' | 'newspaper' | 'car'
+}
+
+export const products: Product[] = [
+  {
+    slug: 'archif',
+    name: 'ARCHIF',
+    tagline: 'Archivage électronique open source',
+    description:
+      "La solution d'archivage électronique open source conçue au Cameroun pour les besoins africains, de la réception du courrier à la conservation définitive.",
+    features: ['Gestion de courrier', 'Recherche avancée', 'Dépôt à long terme'],
+    url: 'https://archivefacile.com',
+    domain: 'archivefacile.com',
+    icon: 'archive',
+  },
+  {
+    slug: 'maketushop',
+    name: 'MaketuShop',
+    tagline: 'Place de marché en ligne',
+    description:
+      'Boutiques, produits et prestataires de services près de chez vous : les commerçants ouvrent leur boutique en ligne et vendent partout au Cameroun.',
+    features: ['Boutiques en ligne', 'Produits et services', 'Paiement en FCFA'],
+    url: 'https://maketushop.com',
+    domain: 'maketushop.com',
+    icon: 'shop',
+  },
+  {
+    slug: 'procura',
+    name: 'Procura',
+    tagline: "Gestion d'entreprise",
+    description:
+      "Facturation, stocks, clients, achats et comptabilité dans un seul outil, avec un assistant IA intégré.",
+    features: ['Factures et devis', 'Stocks et achats', 'Assistant IA'],
+    url: 'https://procura.mirlab.cloud',
+    domain: 'procura.mirlab.cloud',
+    icon: 'chart',
+  },
+  {
+    slug: 'revue-de-presse',
+    name: 'Revue de presse',
+    tagline: 'Veille et diffusion ciblée',
+    description:
+      "Collecte, classement et diffusion des articles qui concernent votre organisation, pour que l'information utile arrive aux bonnes personnes.",
+    features: ['Veille thématique', 'Revue quotidienne', 'Diffusion ciblée'],
+    icon: 'newspaper',
+  },
+  {
+    slug: 'parc-automobile',
+    name: 'Parc automobile',
+    tagline: 'Gestion de flotte',
+    description:
+      "Suivi des véhicules, des affectations, de l'entretien et des dépenses de votre parc automobile.",
+    features: ['Véhicules et affectations', 'Entretien et échéances', 'Suivi des coûts'],
+    icon: 'car',
+  },
+]
+
+export function getProduct(slug: string): Product | undefined {
+  return products.find((p) => p.slug === slug)
+}

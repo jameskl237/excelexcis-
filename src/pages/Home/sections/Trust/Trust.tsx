@@ -1,5 +1,7 @@
 import cesLogo from '../../../../assets/images/institutions/ces.png'
 import csphLogo from '../../../../assets/images/institutions/csph.png'
+import { references } from '../../../../data/company'
+import { CountUp } from '../../../../components/CountUp/CountUp'
 import styles from './Trust.module.css'
 
 interface Institution {
@@ -27,10 +29,13 @@ const institutions: Institution[] = [
   },
 ]
 
+const featured = new Set(['Conseil constitutionnel', 'Conseil économique et social', 'CSPH'])
+const otherReferences = references.filter((r) => !featured.has(r))
+
 const stats = [
-  { value: '16+', label: "Années d'expérience en archivage" },
-  { value: '100+', label: 'Professionnels formés' },
-  { value: '7', label: "Domaines d'intervention" },
+  { value: '16 ans', label: "d'expérience en archivage pour notre archiviste principale" },
+  { value: '100+', label: 'professionnels formés' },
+  { value: '6', label: "pôles d'expertise" },
 ]
 
 export function Trust() {
@@ -59,6 +64,12 @@ export function Trust() {
           ))}
         </div>
 
+        <ul className={styles.refs} data-reveal aria-label="Autres références">
+          {otherReferences.map((r) => (
+            <li key={r} className={styles.ref}>{r}</li>
+          ))}
+        </ul>
+
         <div className={styles.stats}>
           {stats.map((s, i) => (
             <div
@@ -67,7 +78,7 @@ export function Trust() {
               data-reveal
               style={{ transitionDelay: `${0.24 + i * 0.08}s` }}
             >
-              <span className={styles.statValue}>{s.value}</span>
+              <span className={styles.statValue}><CountUp value={s.value} /></span>
               <span className={styles.statLabel}>{s.label}</span>
             </div>
           ))}

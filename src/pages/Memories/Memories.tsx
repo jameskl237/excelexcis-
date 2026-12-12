@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import { Seo } from '../../components/Seo'
+import { seoFor } from '../../data/seo'
 import { Section } from '../../components/Section/Section'
 import { Card } from '../../components/Card/Card'
 import { formations } from '../../data/memories'
@@ -42,10 +43,7 @@ function FormationCard({ formation, index }: { formation: Formation; index: numb
 export function Memories() {
   return (
     <>
-      <Helmet>
-        <title>Excelcis Group — Memories</title>
-        <meta name="description" content="Les souvenirs de nos formations passées, en images" />
-      </Helmet>
+      <Seo {...seoFor('/memories')} />
       <Section title="Memories" subtitle="Nos formations passées, en images">
         <div className={styles.grid}>
           {formations.map((formation, i) => (

@@ -138,3 +138,34 @@
     font-size: 34px;
   }
 }
+
+/* Autres références citées dans l'offre de services */
+.refs {
+  list-style: none;
+  margin: 28px auto 0;
+  padding: 0;
+  max-width: 920px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 12px;
+}
+
+.ref {
+  font-family: var(--heading);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text-h);
+  opacity: 0.75;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.ref:hover {
+  opacity: 1;
+  border-color: var(--accent-border);
+}

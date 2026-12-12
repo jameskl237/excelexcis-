@@ -1,4 +1,5 @@
-import { Helmet } from 'react-helmet-async'
+import { Seo } from '../../components/Seo'
+import { seoFor } from '../../data/seo'
 import { Section } from '../../components/Section/Section'
 import styles from './About.module.css'
 
@@ -15,10 +16,7 @@ const domaines = [
 export function About() {
   return (
     <>
-      <Helmet>
-        <title>Excelcis Group — À propos</title>
-        <meta name="description" content="Découvrez Excelcis Group, entreprise multi-panoramique fondée en 2026" />
-      </Helmet>
+      <Seo {...seoFor('/about')} />
       <Section title="À propos" subtitle="Qui sommes-nous ?">
         <div className={styles.content}>
           <p data-reveal>

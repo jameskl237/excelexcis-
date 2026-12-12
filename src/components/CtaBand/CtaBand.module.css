@@ -1,0 +1,56 @@
+.band {
+  padding: 0 24px 120px;
+}
+
+.inner {
+  max-width: 1126px;
+  margin: 0 auto;
+  padding: 44px 48px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  background:
+    radial-gradient(ellipse at top left, rgba(75, 147, 255, 0.28), transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(36, 89, 240, 0.22), transparent 60%),
+    var(--card-bg);
+  border: 1px solid var(--accent-border);
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: var(--text-h);
+  letter-spacing: -0.5px;
+}
+
+.text {
+  margin: 0;
+  max-width: 560px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .band {
+    padding: 0 20px 72px;
+  }
+
+  .inner {
+    padding: 32px 24px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}

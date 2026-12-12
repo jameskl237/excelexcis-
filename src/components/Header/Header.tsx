@@ -11,9 +11,9 @@ const navLinks: NavLinkType[] = [
   { label: 'Accueil', href: '/' },
   { label: 'Services', href: '/services' },
   { label: 'Formations', href: '/formations' },
+  { label: 'Réalisations', href: '/memories' },
   { label: 'À propos', href: '/about' },
   { label: 'Contact', href: '/contact' },
-  { label: 'Memories', href: '/memories' },
 ]
 
 export function Header() {
@@ -31,6 +31,14 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Échap ferme le menu mobile
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
   const transparent = pathname === '/' && !scrolled && !open
 
   return (
@@ -46,14 +54,16 @@ export function Header() {
           <button
             className={styles.burger}
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
+            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={open}
+            aria-controls="menu-principal"
             type="button"
           >
             <span className={cn(styles.bar, open && styles.open)} />
           </button>
         </div>
 
-        <nav className={cn(styles.nav, open && styles.navOpen)}>
+        <nav id="menu-principal" aria-label="Menu principal" className={cn(styles.nav, open && styles.navOpen)}>
           {navLinks.map((link) => (
             <NavLink
               key={link.href}
@@ -65,6 +75,9 @@ export function Header() {
               {link.label}
             </NavLink>
           ))}
+          <Link to="/contact?service=diagnostic" className={styles.cta} onClick={() => setOpen(false)}>
+            Demander un diagnostic
+          </Link>
         </nav>
       </div>
     </header>

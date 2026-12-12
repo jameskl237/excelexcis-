@@ -123,3 +123,53 @@ img {
   background: var(--accent);
   color: #fff;
 }
+
+/* ---------- Accessibilité ---------- */
+
+/* Lien d'évitement : visible seulement au clavier */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Contour de focus net et cohérent pour la navigation au clavier */
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--accent-border);
+  color: var(--text-h);
+}
+
+/* Chargement d'une page (découpage du code) */
+.page-loader {
+  min-height: 60vh;
+}
+
+/* Cible tactile confortable sur mobile */
+@media (pointer: coarse) {
+  a, button, select, input, textarea {
+    touch-action: manipulation;
+  }
+}

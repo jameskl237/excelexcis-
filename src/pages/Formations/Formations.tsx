@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import { Seo } from '../../components/Seo'
+import { seoFor } from '../../data/seo'
 import { Section } from '../../components/Section/Section'
 import { OrderForm } from '../../components/OrderForm/OrderForm'
 import { formations } from '../../data/memories'
@@ -62,10 +63,7 @@ const pastFormations = formations.filter((f) => f.images.length > 0)
 export function Formations() {
   return (
     <>
-      <Helmet>
-        <title>Excelcis Group — Formations</title>
-        <meta name="description" content="Nos formations réalisées et à venir — Excelcis Group" />
-      </Helmet>
+      <Seo {...seoFor('/formations')} />
 
       <Section
         title="Nos formations"
