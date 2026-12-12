@@ -5,7 +5,7 @@ import { formations } from '../../../../data/memories'
 import archifCover from '../../../../assets/images/archif-cover.jpg'
 import styles from './Portfolio.module.css'
 
-const visibleFormations = formations.filter((f) => f.clickable)
+const visibleFormations = formations.filter((f) => f.clickable).slice(0, 4)
 
 const archifItem = {
   id: 'archif',

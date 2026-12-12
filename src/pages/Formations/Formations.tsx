@@ -27,9 +27,13 @@ function PastFormationCard({ formation, index }: { formation: Formation; index: 
         </div>
       </div>
       <div className={styles.pastCardBody}>
-        {formation.report && (
+        {formation.report ? (
           <span className={styles.meta}>
             {formation.report.client} · {formation.report.periode}
+          </span>
+        ) : formation.meta && (
+          <span className={styles.meta}>
+            {formation.meta.organisateur} · {formation.meta.periode}
           </span>
         )}
         <h3 className={styles.pastCardTitle}>{formation.title}</h3>

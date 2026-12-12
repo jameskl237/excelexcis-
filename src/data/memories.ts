@@ -1,12 +1,30 @@
 import { formationReports } from './formationReports'
 import type { FormationReport } from './formationReports'
 
+/** Informations courtes pour une réalisation sans compte rendu détaillé. */
+export interface FormationMeta {
+  title: string
+  date: string // AAAA-MM-JJ, pour le tri
+  periode: string
+  organisateur: string
+}
+
 export interface Formation {
   slug: string
   title: string
   images: string[]
   clickable: boolean
   report?: FormationReport
+  meta?: FormationMeta
+}
+
+const folderMeta: Record<string, FormationMeta> = {
+  'seminaire-administration-zero-papier-green-light-2026': {
+    title: 'Séminaire « Administration zéro papier »',
+    date: '2026-12-09',
+    periode: 'Décembre 2026',
+    organisateur: 'Cabinet Green Light',
+  },
 }
 
 const STATIC_ENTRIES = new Set(['Formateurs et Hotesses'])
@@ -44,18 +62,23 @@ function groupByFolder(): Formation[] {
       const folderTitle = folder.trim()
       const slug = slugify(folderTitle)
       const report = formationReports[slug]
+      const meta = folderMeta[slug]
       return {
-        title: report?.title ?? folderTitle,
+        title: report?.title ?? meta?.title ?? folderTitle,
         slug,
         images: [...images].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })),
         clickable: !STATIC_ENTRIES.has(folderTitle),
         report,
+        meta,
       }
     })
     .sort((a, b) => {
-      if (a.report && b.report) return b.report.date.localeCompare(a.report.date)
-      if (a.report) return -1
-      if (b.report) return 1
+      // Les plus récentes d'abord (compte rendu ou fiche courte), puis les autres
+      const da = a.report?.date ?? a.meta?.date
+      const db = b.report?.date ?? b.meta?.date
+      if (da && db) return db.localeCompare(da)
+      if (da) return -1
+      if (db) return 1
       return a.title.localeCompare(b.title, 'fr')
     })
 }

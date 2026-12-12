@@ -7,7 +7,7 @@ import { formations } from '../../../../data/memories'
 import styles from './Hero.module.css'
 
 // Photos de nos interventions en arrière-plan (diaporama)
-const slides = formations.flatMap((f) => f.images).slice(0, 10)
+const slides = formations.filter((f) => f.report).flatMap((f) => f.images).slice(0, 10)
 
 export function Hero() {
   const [active, setActive] = useState(0)

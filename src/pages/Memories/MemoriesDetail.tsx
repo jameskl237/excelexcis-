@@ -134,7 +134,7 @@ function Gallery({ images, title, captions }: { images: string[]; title: string;
 
   return (
     <>
-      <div className={styles.gallery}>
+      <div className={`${styles.gallery} ${images.length <= 3 ? styles.galleryFew : ''}`}>
         {images.map((src, i) => (
           <button
             key={src}
@@ -186,7 +186,7 @@ export function MemoriesDetail() {
     return <Navigate to="/memories" replace />
   }
 
-  const { report } = formation
+  const { report, meta } = formation
 
   return (
     <>
@@ -194,13 +194,13 @@ export function MemoriesDetail() {
         <title>{`Excelcis Group — ${formation.title}`}</title>
         <meta
           name="description"
-          content={report ? `${formation.title} — ${report.client}, ${report.periode}` : `Retour en images sur ${formation.title}`}
+          content={report ? `${formation.title} — ${report.client}, ${report.periode}` : meta ? `${formation.title} — ${meta.organisateur}, ${meta.periode}. Retour en images.` : `Retour en images sur ${formation.title}`}
         />
       </Helmet>
       <Section
-        eyebrow={report ? `Formation · ${report.client}` : 'Formation'}
+        eyebrow={report ? `Formation · ${report.client}` : meta ? `Séminaire · ${meta.organisateur}` : 'Formation'}
         title={formation.title}
-        subtitle={report ? `${report.periode} · ${report.lieu}` : 'Retour en images sur cette formation'}
+        subtitle={report ? `${report.periode} · ${report.lieu}` : meta ? `${meta.periode} · Retour en images` : 'Retour en images sur cette formation'}
       >
         <div className={styles.top}>
           <Button as="link" to="/formations" variant="outline" size="sm">
