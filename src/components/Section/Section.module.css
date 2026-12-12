@@ -58,6 +58,57 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* Section sur photo : fond bleu marine + image voilée, en-tête en blanc */
+.photoSection {
+  overflow: hidden;
+  background: var(--navy);
+  --muted: rgba(255, 255, 255, 0.72);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.photoSection::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(2, 14, 58, 0.9) 0%, rgba(2, 20, 83, 0.84) 100%);
+}
+
+.photoSection .inner {
+  z-index: 2;
+}
+
+.photoSection .eyebrow {
+  color: #a9bcff;
+}
+
+.photoSection .eyebrowDash {
+  background: #a9bcff;
+}
+
+.photoSection .title {
+  color: #fff;
+}
+
+.photoSection .subtitle {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Pas d'effet « fixe » sur mobile (mal géré par iOS) */
+@media (max-width: 1024px), (prefers-reduced-motion: reduce) {
+  .photo {
+    background-attachment: scroll;
+  }
+}
+
 @media (max-width: 768px) {
   .section {
     padding: 72px 20px;

@@ -1,7 +1,8 @@
 /* Bandeau de titre bleu marine */
 .hero {
   position: relative;
-  padding: 64px 24px 72px;
+  padding: 72px 24px 84px;
+  overflow: hidden;
   background: var(--navy);
   color: var(--on-dark);
   --text: rgba(255, 255, 255, 0.8);
@@ -9,7 +10,29 @@
   --accent: #a9bcff;
 }
 
+.heroPhoto {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(2, 14, 58, 0.95) 0%, rgba(2, 20, 83, 0.86) 50%, rgba(2, 20, 83, 0.6) 100%);
+}
+
+.hero > .inner {
+  position: relative;
+  z-index: 2;
+}
+
 .hero::after {
+  z-index: 2;
   content: '';
   position: absolute;
   right: 0;

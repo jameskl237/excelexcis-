@@ -6,8 +6,32 @@
   overflow: hidden;
 }
 
+/* Photo voilée : le texte reste lisible, l'image donne le contexte */
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.withPhoto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(2, 14, 58, 0.95) 0%, rgba(2, 20, 83, 0.86) 50%, rgba(2, 20, 83, 0.6) 100%);
+}
+
+.withPhoto {
+  padding-top: 88px;
+  padding-bottom: 92px;
+}
+
 /* Filet décoratif discret en bas à droite */
 .header::after {
+  z-index: 2;
   content: '';
   position: absolute;
   right: 0;
@@ -21,6 +45,7 @@
   max-width: 1160px;
   margin: 0 auto;
   position: relative;
+  z-index: 2;
 }
 
 .crumbs {
@@ -73,7 +98,8 @@
 }
 
 @media (max-width: 768px) {
-  .header {
+  .header,
+  .withPhoto {
     padding: 48px 20px 56px;
   }
 

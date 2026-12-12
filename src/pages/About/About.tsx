@@ -2,6 +2,7 @@ import { Seo } from '../../components/Seo'
 import { seoFor } from '../../data/seo'
 import { Section } from '../../components/Section/Section'
 import { PageHeader } from '../../components/PageHeader/PageHeader'
+import { photos } from '../../data/photos'
 import styles from './About.module.css'
 
 const domaines = [
@@ -20,6 +21,7 @@ export function About() {
       <Seo {...seoFor('/about')} />
       <PageHeader
         crumb="À propos"
+        photo={photos.formateurs}
         title="Qui sommes-nous ?"
         lead="Une équipe pluridisciplinaire qui croise technologie, archivistique et organisation pour accompagner les entreprises et les institutions."
       />

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import type { Photo } from '../../data/photos'
 import styles from './PageHeader.module.css'
 
 interface PageHeaderProps {
@@ -7,13 +8,22 @@ interface PageHeaderProps {
   crumb: string
   title: string
   lead?: string
+  /** Photo d'arrière-plan, voilée de bleu marine */
+  photo?: Photo
   children?: ReactNode
 }
 
 /** Bandeau de titre des pages intérieures : bleu marine, titre h1, fil d'Ariane. */
-export function PageHeader({ crumb, title, lead, children }: PageHeaderProps) {
+export function PageHeader({ crumb, title, lead, photo, children }: PageHeaderProps) {
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${photo ? styles.withPhoto : ''}`}>
+      {photo && (
+        <div
+          className={styles.photo}
+          style={{ backgroundImage: `url(${photo.src})`, backgroundPosition: photo.position ?? 'center' }}
+          aria-hidden="true"
+        />
+      )}
       <div className={styles.inner}>
         <nav className={styles.crumbs} aria-label="Fil d'Ariane">
           <Link to="/">Accueil</Link>

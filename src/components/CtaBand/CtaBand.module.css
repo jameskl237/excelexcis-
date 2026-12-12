@@ -12,10 +12,33 @@
   justify-content: space-between;
   gap: 32px;
   flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
   background: var(--navy);
   border-left: 4px solid #a9bcff;
   --text: rgba(255, 255, 255, 0.78);
   --text-h: #fff;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(2, 14, 58, 0.95) 0%, rgba(2, 20, 83, 0.88) 55%, rgba(2, 20, 83, 0.7) 100%);
+}
+
+.inner > :not(.photo) {
+  position: relative;
+  z-index: 2;
 }
 
 .title {
@@ -67,7 +90,28 @@
     padding: 36px 26px;
   }
 
-  .title {
+  .photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(2, 14, 58, 0.95) 0%, rgba(2, 20, 83, 0.88) 55%, rgba(2, 20, 83, 0.7) 100%);
+}
+
+.inner > :not(.photo) {
+  position: relative;
+  z-index: 2;
+}
+
+.title {
     font-size: 26px;
   }
 }

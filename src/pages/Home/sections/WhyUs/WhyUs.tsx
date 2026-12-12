@@ -1,4 +1,5 @@
 import { Section } from '../../../../components/Section/Section'
+import { photos } from '../../../../data/photos'
 import styles from './WhyUs.module.css'
 
 // Atouts tirés de l'offre de services officielle
@@ -33,16 +34,32 @@ export function WhyUs() {
       title="Un partenaire qui s'engage sur le concret"
       subtitle="Pas de solution toute faite : nous partons de vos processus, de vos documents et de vos équipes."
     >
-      <div className={styles.grid}>
-        {reasons.map((r, i) => (
-          <div key={r.title} className={styles.item} data-reveal style={{ transitionDelay: `${i * 0.08}s` }}>
-            <span className={styles.icon}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{r.icon}</svg>
-            </span>
-            <h3 className={styles.title}>{r.title}</h3>
-            <p className={styles.text}>{r.text}</p>
-          </div>
-        ))}
+      <div className={styles.layout}>
+        <div className={styles.grid}>
+          {reasons.map((r, i) => (
+            <div key={r.title} className={styles.item} data-reveal style={{ transitionDelay: `${i * 0.08}s` }}>
+              <span className={styles.icon}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{r.icon}</svg>
+              </span>
+              <h3 className={styles.title}>{r.title}</h3>
+              <p className={styles.text}>{r.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <figure className={styles.figure} data-reveal>
+          <img
+            src={photos.cdecIntervenant.src}
+            alt="Notre formateur avec un participant au séminaire « Administration zéro papier » de la CDEC"
+            loading="lazy"
+            width={960}
+            height={1280}
+          />
+          <figcaption className={styles.caption}>
+            <span>Sur le terrain</span>
+            Séminaire « Administration zéro papier » avec la CDEC, décembre 2026
+          </figcaption>
+        </figure>
       </div>
     </Section>
   )

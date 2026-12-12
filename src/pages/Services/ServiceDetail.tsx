@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { getServiceBySlug, services } from '../../data/services'
 import { Button } from '../../components/Button/Button'
+import { polePhotos } from '../../data/photos'
 import { PoleIcon } from '../../components/PoleIcon'
 import { ProductGrid } from '../../components/ProductGrid/ProductGrid'
 import { CtaBand } from '../../components/CtaBand/CtaBand'
@@ -46,6 +47,16 @@ export function ServiceDetail() {
       </Helmet>
 
       <section className={styles.hero}>
+        {polePhotos[service.slug] && (
+          <div
+            className={styles.heroPhoto}
+            style={{
+              backgroundImage: `url(${polePhotos[service.slug].src})`,
+              backgroundPosition: polePhotos[service.slug].position ?? 'center',
+            }}
+            aria-hidden="true"
+          />
+        )}
         <div className={styles.inner}>
           <Link to="/services" className={styles.back}>← Tous nos services</Link>
           <div className={styles.heading}>

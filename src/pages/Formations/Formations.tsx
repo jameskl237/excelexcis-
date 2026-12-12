@@ -3,6 +3,7 @@ import { Seo } from '../../components/Seo'
 import { seoFor } from '../../data/seo'
 import { Section } from '../../components/Section/Section'
 import { PageHeader } from '../../components/PageHeader/PageHeader'
+import { photos } from '../../data/photos'
 import { OrderForm } from '../../components/OrderForm/OrderForm'
 import { formations } from '../../data/memories'
 import type { Formation } from '../../data/memories'
@@ -72,6 +73,7 @@ export function Formations() {
 
       <PageHeader
         crumb="Formations"
+        photo={photos.csphGroupe}
         title="Nos formations"
         lead="Des séminaires de haut niveau dispensés auprès d'institutions publiques et privées, en archivage, technologies et administration."
       />
