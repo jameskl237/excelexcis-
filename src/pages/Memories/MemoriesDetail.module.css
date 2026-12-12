@@ -483,3 +483,14 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Présentation courte (réalisation sans compte rendu) */
+.metaIntro {
+  max-width: 760px;
+  margin: 0 0 8px;
+  padding-left: 20px;
+  border-left: 3px solid var(--navy);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--text-h);
+}

@@ -33,7 +33,7 @@ function PastFormationCard({ formation, index }: { formation: Formation; index: 
           </span>
         ) : formation.meta && (
           <span className={styles.meta}>
-            {formation.meta.organisateur} · {formation.meta.periode}
+            {formation.meta.client} · {formation.meta.periode}
           </span>
         )}
         <h3 className={styles.pastCardTitle}>{formation.title}</h3>

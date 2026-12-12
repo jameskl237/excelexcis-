@@ -4,9 +4,11 @@ import type { FormationReport } from './formationReports'
 /** Informations courtes pour une réalisation sans compte rendu détaillé. */
 export interface FormationMeta {
   title: string
+  client: string
   date: string // AAAA-MM-JJ, pour le tri
   periode: string
-  organisateur: string
+  partenaire?: string
+  intro?: string
 }
 
 export interface Formation {
@@ -19,11 +21,14 @@ export interface Formation {
 }
 
 const folderMeta: Record<string, FormationMeta> = {
-  'seminaire-administration-zero-papier-green-light-2026': {
-    title: 'Séminaire « Administration zéro papier »',
+  'seminaire-administration-zero-papier-cdec-2026': {
+    title: 'Séminaire « Administration zéro papier » avec la CDEC',
+    client: 'CDEC',
     date: '2026-12-09',
     periode: 'Décembre 2026',
-    organisateur: 'Cabinet Green Light',
+    partenaire: 'cabinet Green Light',
+    intro:
+      "Séminaire de formation « Administration zéro papier » au profit du personnel de la CDEC. Les formateurs d'Excelcis Group sont intervenus aux côtés du cabinet Green Light, spécialiste de la gouvernance documentaire.",
   },
 }
 

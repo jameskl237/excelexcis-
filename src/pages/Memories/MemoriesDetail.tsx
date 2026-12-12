@@ -194,13 +194,13 @@ export function MemoriesDetail() {
         <title>{`Excelcis Group — ${formation.title}`}</title>
         <meta
           name="description"
-          content={report ? `${formation.title} — ${report.client}, ${report.periode}` : meta ? `${formation.title} — ${meta.organisateur}, ${meta.periode}. Retour en images.` : `Retour en images sur ${formation.title}`}
+          content={report ? `${formation.title} — ${report.client}, ${report.periode}` : meta ? `${formation.title} — ${meta.periode}. ${meta.intro ?? 'Retour en images.'}` : `Retour en images sur ${formation.title}`}
         />
       </Helmet>
       <Section
-        eyebrow={report ? `Formation · ${report.client}` : meta ? `Séminaire · ${meta.organisateur}` : 'Formation'}
+        eyebrow={report ? `Formation · ${report.client}` : meta ? `Formation · ${meta.client}` : 'Formation'}
         title={formation.title}
-        subtitle={report ? `${report.periode} · ${report.lieu}` : meta ? `${meta.periode} · Retour en images` : 'Retour en images sur cette formation'}
+        subtitle={report ? `${report.periode} · ${report.lieu}` : meta ? (meta.partenaire ? `${meta.periode} · Avec le ${meta.partenaire}` : meta.periode) : 'Retour en images sur cette formation'}
       >
         <div className={styles.top}>
           <Button as="link" to="/formations" variant="outline" size="sm">
@@ -210,6 +210,7 @@ export function MemoriesDetail() {
         </div>
 
         <div className={styles.content}>
+          {!report && meta?.intro && <p className={styles.metaIntro} data-reveal>{meta.intro}</p>}
           {report && (
             <>
               {formation.images[0] && (
