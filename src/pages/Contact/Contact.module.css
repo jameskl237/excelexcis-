@@ -10,6 +10,11 @@
   min-width: 300px;
 }
 
+/* Le formulaire s'aligne en haut avec le bloc coordonnées */
+.columns .form > * {
+  margin-top: 0;
+}
+
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -34,9 +39,9 @@
   font-family: inherit;
   font-size: 15px;
   padding: 12px 16px;
-  border-radius: 12px;
-  border: 1.5px solid var(--border);
-  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-hover);
+  background: #fff;
   color: var(--text-h);
   outline: none;
   transition:
@@ -51,8 +56,7 @@
 
   &:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-bg);
-    background: var(--card-hover);
+    box-shadow: 0 0 0 3px var(--accent-bg);
   }
 }
 
@@ -64,7 +68,7 @@
 .info {
   min-width: 200px;
   padding: 28px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: var(--card-bg);
   border: 1px solid var(--border);
 }

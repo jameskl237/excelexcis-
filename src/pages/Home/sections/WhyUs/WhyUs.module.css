@@ -1,13 +1,13 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  gap: 0 40px;
 }
 
 .item {
   position: relative;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
+  padding-top: 28px;
+  border-top: 1px solid var(--border-hover);
 }
 
 .item::before {
@@ -15,10 +15,10 @@
   position: absolute;
   top: -1px;
   left: 0;
-  width: 48px;
-  height: 2px;
-  background: var(--gradient);
-  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 40px;
+  height: 3px;
+  background: var(--accent);
+  transition: width 0.4s ease;
 }
 
 .item:hover::before {
@@ -31,10 +31,9 @@
   height: 44px;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background: var(--accent-bg);
+  border: 1px solid var(--border);
   color: var(--accent);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .icon svg {
@@ -44,7 +43,7 @@
 
 .title {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-h);
   margin: 0 0 8px;
   line-height: 1.35;

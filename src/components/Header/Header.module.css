@@ -2,27 +2,26 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--bg);
+  background: #fff;
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-  transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
+/* En haut de l'accueil, posé sur la photo */
 .transparent {
   background: transparent;
-  border-bottom-color: transparent;
-  backdrop-filter: none;
-  --text: rgba(255, 255, 255, 0.85);
+  border-bottom-color: var(--on-dark-border);
+  --text: rgba(255, 255, 255, 0.82);
   --text-h: #fff;
-  --accent-bg: rgba(255, 255, 255, 0.15);
-  --border: rgba(255, 255, 255, 0.25);
+  --accent: #fff;
+  --border: rgba(255, 255, 255, 0.3);
 }
 
 .inner {
-  max-width: 1126px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 0 24px;
-  height: 64px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -41,52 +40,88 @@
 
 .nav {
   display: flex;
-  gap: 4px;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
 }
 
 .link {
-  padding: 8px 16px;
-  border-radius: 8px;
-  color: var(--text);
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 14px;
+  color: var(--text-h);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14.5px;
+  font-weight: 500;
   white-space: nowrap;
-  transition: background 0.2s, color 0.2s;
+  transition: color 0.2s;
+}
 
-  &:hover {
-    background: var(--accent-bg);
-    color: var(--text-h);
-  }
+.link::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+.link:hover::after,
+.active::after {
+  transform: scaleX(1);
 }
 
 .active {
-  background: var(--accent-bg);
   color: var(--accent);
 }
 
 /* Bouton d'action principal, toujours visible dans le menu */
 .cta {
-  margin-left: 10px;
-  padding: 9px 18px;
-  border-radius: 100px;
-  font-size: 14.5px;
+  margin-left: 14px;
+  padding: 11px 20px;
+  border-radius: var(--radius);
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   color: #fff;
   text-decoration: none;
-  background: var(--gradient);
-  box-shadow: 0 6px 18px rgba(36, 89, 240, 0.3);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .cta:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(36, 89, 240, 0.4);
+  background: #0328ab;
+  border-color: #0328ab;
+}
+
+.transparent .cta {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.transparent .cta:hover {
+  background: #fff;
+  color: var(--navy);
 }
 
 @media (max-width: 1180px) and (min-width: 961px) {
   .link {
-    padding: 8px 11px;
+    padding: 0 10px;
+  }
+
+  .link::after {
+    left: 10px;
+    right: 10px;
   }
 }
 
@@ -97,8 +132,8 @@
   cursor: pointer;
   padding: 8px;
   position: relative;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
 }
 
 .bar,
@@ -108,14 +143,13 @@
   width: 24px;
   height: 2px;
   background: var(--text-h);
-  border-radius: 2px;
   transition: transform 0.3s;
   position: absolute;
-  left: 4px;
+  left: 6px;
 }
 
 .bar {
-  top: 15px;
+  top: 17px;
 
   &::before {
     content: '';
@@ -148,14 +182,17 @@
   .nav {
     display: none;
     position: absolute;
-    top: 64px;
+    top: 72px;
     left: 0;
     right: 0;
-    background: var(--bg);
+    height: auto;
+    background: #fff;
     border-bottom: 1px solid var(--border);
     flex-direction: column;
-    padding: 12px 24px 20px;
-    gap: 2px;
+    align-items: stretch;
+    padding: 8px 24px 24px;
+    gap: 0;
+    box-shadow: 0 12px 24px rgba(11, 22, 48, 0.08);
   }
 
   .navOpen {
@@ -163,14 +200,20 @@
   }
 
   .link {
-    padding: 12px 16px;
+    height: auto;
+    padding: 15px 0;
     font-size: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .link::after {
+    display: none;
   }
 
   .cta {
-    margin: 10px 0 0;
+    margin: 18px 0 0;
     text-align: center;
-    padding: 13px 18px;
+    padding: 14px 18px;
     font-size: 15.5px;
   }
 }

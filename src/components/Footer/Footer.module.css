@@ -1,11 +1,15 @@
+/* Pied de page bleu marine, sobre */
 .footer {
-  border-top: 1px solid var(--border);
-  padding: 64px 24px 28px;
-  background: var(--bg);
+  padding: 72px 24px 28px;
+  background: #010d3a;
+  color: rgba(255, 255, 255, 0.7);
+  --text: rgba(255, 255, 255, 0.7);
+  --text-h: #fff;
+  --accent: #a9bcff;
 }
 
 .inner {
-  max-width: 1126px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
@@ -13,7 +17,7 @@
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1.2fr;
   gap: 48px;
-  padding-bottom: 44px;
+  padding-bottom: 48px;
 }
 
 .brandCol {
@@ -23,20 +27,20 @@
 .logo {
   display: inline-flex;
   text-decoration: none;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .motto {
   font-family: var(--heading);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-h);
-  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #fff;
+  margin: 0 0 12px;
 }
 
 .tagline {
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--text);
   margin: 0;
 }
@@ -47,11 +51,13 @@
 
 .colTitle {
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-h);
-  margin: 0 0 16px;
+  color: #fff;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .list {
@@ -60,7 +66,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
 }
 
 .link {
@@ -71,7 +77,9 @@
 }
 
 .link:hover {
-  color: var(--accent);
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .plain {
@@ -80,14 +88,13 @@
 }
 
 .bottom {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding-top: 24px;
 }
 
 .copyright {
   font-size: 13px;
-  color: var(--text);
-  opacity: 0.8;
+  color: rgba(255, 255, 255, 0.55);
   margin: 0;
 }
 
@@ -105,7 +112,7 @@
 
 @media (max-width: 560px) {
   .footer {
-    padding: 48px 20px 24px;
+    padding: 56px 20px 24px;
   }
 
   .top {

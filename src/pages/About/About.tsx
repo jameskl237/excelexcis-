@@ -1,6 +1,7 @@
 import { Seo } from '../../components/Seo'
 import { seoFor } from '../../data/seo'
 import { Section } from '../../components/Section/Section'
+import { PageHeader } from '../../components/PageHeader/PageHeader'
 import styles from './About.module.css'
 
 const domaines = [
@@ -17,7 +18,12 @@ export function About() {
   return (
     <>
       <Seo {...seoFor('/about')} />
-      <Section title="À propos" subtitle="Qui sommes-nous ?">
+      <PageHeader
+        crumb="À propos"
+        title="Qui sommes-nous ?"
+        lead="Une équipe pluridisciplinaire qui croise technologie, archivistique et organisation pour accompagner les entreprises et les institutions."
+      />
+      <Section>
         <div className={styles.content}>
           <p data-reveal>
             <strong>Excelcis Group</strong> est une entreprise multi-panoramique

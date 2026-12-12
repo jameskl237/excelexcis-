@@ -18,6 +18,16 @@ export function PoleCards() {
             <h3 className={styles.title}>{s.title}</h3>
             <p className={styles.short}>{s.short}</p>
             <p className={styles.summary}>{s.summary}</p>
+            {s.highlight && s.blocks.length > 1 && (
+              <dl className={styles.uses}>
+                {s.blocks.slice(1).map((b) => (
+                  <div key={b.title} className={styles.use}>
+                    <dt>{b.title}</dt>
+                    <dd>{b.items.join(' · ')}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             <span className={styles.more}>
               En savoir plus
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>

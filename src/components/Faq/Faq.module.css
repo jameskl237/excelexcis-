@@ -2,19 +2,15 @@
   max-width: 860px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  border-top: 1px solid var(--border-hover);
 }
 
 .item {
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--card-bg);
-  transition: border-color 0.3s ease, background 0.3s ease;
+  border-bottom: 1px solid var(--border);
 }
 
-.item[open] {
-  border-color: var(--accent-border);
-  background: var(--card-hover);
+.item[open] .q {
+  color: var(--accent);
 }
 
 .q {
@@ -24,8 +20,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px 22px;
-  font-size: 16.5px;
+  padding: 22px 4px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text-h);
 }
@@ -48,8 +44,7 @@
   top: 7px;
   left: 0;
   width: 16px;
-  height: 2px;
-  border-radius: 2px;
+  height: 1.5px;
   background: var(--accent);
   transition: transform 0.3s ease;
 }
@@ -64,7 +59,7 @@
 
 .a {
   margin: 0;
-  padding: 0 22px 20px;
+  padding: 0 48px 24px 4px;
   font-size: 15px;
   line-height: 1.75;
   color: var(--text);

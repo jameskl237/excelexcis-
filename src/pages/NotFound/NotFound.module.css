@@ -7,14 +7,11 @@
 
 .code {
   font-family: var(--heading);
-  font-size: 96px;
-  font-weight: 800;
+  font-size: 112px;
+  font-weight: 600;
   line-height: 1;
-  margin: 0 0 12px;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  margin: 0 0 16px;
+  color: var(--navy);
 }
 
 .title {
@@ -50,7 +47,7 @@
   display: inline-block;
   font-size: 14px;
   padding: 8px 14px;
-  border-radius: 100px;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   color: var(--text-h);
   text-decoration: none;

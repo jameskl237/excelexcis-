@@ -2,12 +2,12 @@
 .statsRow {
   display: flex;
   align-items: center;
-  gap: 32px;
-  margin-bottom: 56px;
-  padding: 28px 32px;
-  background: var(--card-bg);
+  gap: 40px;
+  margin-bottom: 64px;
+  padding: 32px 36px;
+  background: #fff;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-top: 3px solid var(--navy);
   flex-wrap: wrap;
 }
 
@@ -18,9 +18,10 @@
 }
 
 .statNum {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--accent);
+  font-family: var(--heading);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--navy);
   line-height: 1;
 }
 
@@ -38,10 +39,12 @@
 
 /* Section title */
 .sectionTitle {
-  font-size: 22px;
+  font-size: 30px;
   font-weight: 600;
   color: var(--text-h);
-  margin: 0 0 24px;
+  margin: 0 0 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
 }
 
 /* Past formations grid */
@@ -52,17 +55,16 @@
 }
 
 .pastCard {
-  border-radius: 14px;
+  border-radius: var(--radius);
   overflow: hidden;
-  background: var(--card-bg);
+  background: #fff;
   border: 1px solid var(--border);
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .pastCard:hover {
-  border-color: var(--accent-border);
-  box-shadow: var(--glow), var(--shadow);
-  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: 0 6px 20px rgba(11, 22, 48, 0.07);
 }
 
 .pastCard.featured {
@@ -98,7 +100,7 @@
 }
 
 .pastCardLink:hover .cover {
-  transform: scale(1.06);
+  transform: scale(1.03);
 }
 
 .coverPlaceholder {
@@ -121,10 +123,9 @@
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(6px);
-  padding: 4px 10px;
-  border-radius: 100px;
+  background: var(--navy);
+  padding: 5px 10px;
+  border-radius: var(--radius);
 }
 
 /* Card body */
@@ -149,16 +150,17 @@
 }
 
 .meta {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 
 .viewLink {
   font-size: 13px;
   color: var(--accent);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Responsive */

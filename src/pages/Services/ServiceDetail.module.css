@@ -1,17 +1,30 @@
+/* Bandeau de titre bleu marine */
 .hero {
-  padding: 72px 24px 56px;
-  background:
-    radial-gradient(ellipse at top right, rgba(75, 147, 255, 0.18), transparent 55%),
-    var(--accent-bg);
-  border-bottom: 1px solid var(--border);
+  position: relative;
+  padding: 64px 24px 72px;
+  background: var(--navy);
+  color: var(--on-dark);
+  --text: rgba(255, 255, 255, 0.8);
+  --text-h: #fff;
+  --accent: #a9bcff;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 38%;
+  height: 4px;
+  background: #a9bcff;
 }
 
 .section {
-  padding: 72px 24px 96px;
+  padding: 80px 24px 104px;
 }
 
 .inner {
-  max-width: 1126px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
@@ -24,7 +37,9 @@
 }
 
 .back:hover {
-  color: var(--accent);
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .heading {
@@ -37,11 +52,10 @@
 .icon {
   width: 56px;
   height: 56px;
-  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--gradient);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: #fff;
 }
 
@@ -53,15 +67,15 @@
 .number {
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 1.4px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .title {
-  font-size: 48px;
-  font-weight: 800;
-  letter-spacing: -1px;
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   margin: 0 0 12px;
   color: var(--text-h);
@@ -69,7 +83,7 @@
 
 .short {
   font-size: 19px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--accent);
   margin: 0 0 16px;
 }
@@ -88,22 +102,42 @@
   flex-wrap: wrap;
 }
 
+.actions > :first-child {
+  background: #fff;
+  color: var(--navy);
+}
+
+.actions > :first-child:hover {
+  background: #e8edff;
+}
+
+.actions > :last-child {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.actions > :last-child:hover {
+  border-color: #fff;
+}
+
 .blocks {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
 }
 
 .block {
-  padding: 28px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: var(--card-bg);
+  padding: 32px 30px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: #fff;
 }
 
 .blockTitle {
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 16px;
   color: var(--text-h);
 }
@@ -134,14 +168,14 @@
 .outcome {
   margin-top: 28px;
   padding: 28px 32px;
-  border-radius: 16px;
-  border-left: 4px solid var(--accent);
-  background: var(--accent-bg);
+  border-left: 4px solid var(--navy);
+  background: var(--bg-alt);
 }
 
 .outcomeTitle {
-  font-size: 20px;
-  font-weight: 700;
+  font-family: var(--heading);
+  font-size: 24px;
+  font-weight: 600;
   margin: 0 0 10px;
   color: var(--text-h);
 }
@@ -158,8 +192,8 @@
 }
 
 .productsTitle {
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 30px;
+  font-weight: 600;
   margin: 0 0 22px;
   color: var(--text-h);
 }
@@ -170,28 +204,29 @@
   flex-direction: column;
   gap: 4px;
   padding: 24px 28px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   text-decoration: none;
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  border-left: 4px solid var(--accent);
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .next:hover {
-  border-color: var(--accent-border);
-  transform: translateX(4px);
+  background: var(--bg-alt);
 }
 
 .nextLabel {
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--muted);
 }
 
 .nextTitle {
-  font-size: 19px;
-  font-weight: 700;
+  font-family: var(--heading);
+  font-size: 22px;
+  font-weight: 600;
   color: var(--text-h);
 }
 

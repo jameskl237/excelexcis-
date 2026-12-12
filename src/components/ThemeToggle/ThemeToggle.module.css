@@ -3,7 +3,7 @@
   border: none;
   cursor: pointer;
   padding: 6px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   color: var(--text);
   display: flex;
   align-items: center;

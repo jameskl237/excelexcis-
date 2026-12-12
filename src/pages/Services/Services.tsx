@@ -1,6 +1,7 @@
 import { Seo } from '../../components/Seo'
 import { seoFor } from '../../data/seo'
 import { Section } from '../../components/Section/Section'
+import { PageHeader } from '../../components/PageHeader/PageHeader'
 import { PoleCards } from '../../components/PoleCards/PoleCards'
 import { ProductGrid } from '../../components/ProductGrid/ProductGrid'
 import { WaysOfWorking } from '../../components/WaysOfWorking/WaysOfWorking'
@@ -12,11 +13,13 @@ export function Services() {
     <>
       <Seo {...seoFor('/services')} />
 
-      <Section
-        eyebrow="Conseil · Technologie · Information · Formation"
-        title="Nos services"
-        subtitle="Organiser. Digitaliser. Progresser. Six pôles complémentaires pour accompagner les entreprises et les institutions, du diagnostic au déploiement."
-      >
+      <PageHeader
+        crumb="Services"
+        title="Six pôles d'expertise, un même objectif : votre performance"
+        lead="Conseil, technologie, information et formation : six pôles complémentaires pour accompagner les entreprises et les institutions, du diagnostic au déploiement."
+      />
+
+      <Section eyebrow="Nos pôles" title="Du diagnostic au déploiement">
         <PoleCards />
       </Section>
 

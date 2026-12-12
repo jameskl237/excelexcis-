@@ -1,30 +1,29 @@
 .band {
-  padding: 0 24px 120px;
+  padding: 0 24px 104px;
 }
 
 .inner {
-  max-width: 1126px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 44px 48px;
-  border-radius: 24px;
+  padding: 52px 56px;
+  border-radius: var(--radius);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 32px;
   flex-wrap: wrap;
-  background:
-    radial-gradient(ellipse at top left, rgba(75, 147, 255, 0.28), transparent 60%),
-    radial-gradient(ellipse at bottom right, rgba(36, 89, 240, 0.22), transparent 60%),
-    var(--card-bg);
-  border: 1px solid var(--accent-border);
+  background: var(--navy);
+  border-left: 4px solid #a9bcff;
+  --text: rgba(255, 255, 255, 0.78);
+  --text-h: #fff;
 }
 
 .title {
-  font-size: 30px;
-  font-weight: 800;
-  margin: 0 0 8px;
-  color: var(--text-h);
-  letter-spacing: -0.5px;
+  font-size: 34px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: #fff;
+  letter-spacing: -0.015em;
 }
 
 .text {
@@ -32,7 +31,7 @@
   max-width: 560px;
   color: var(--text);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .actions {
@@ -41,16 +40,34 @@
   flex-wrap: wrap;
 }
 
+.actions > :first-child {
+  background: #fff;
+  color: var(--navy);
+}
+
+.actions > :first-child:hover {
+  background: #e8edff;
+}
+
+.actions > :last-child {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.actions > :last-child:hover {
+  border-color: #fff;
+}
+
 @media (max-width: 768px) {
   .band {
     padding: 0 20px 72px;
   }
 
   .inner {
-    padding: 32px 24px;
+    padding: 36px 26px;
   }
 
   .title {
-    font-size: 24px;
+    font-size: 26px;
   }
 }

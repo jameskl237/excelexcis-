@@ -1,30 +1,43 @@
+/* Charte « cabinet de conseil » : fond clair, bleu marine du logo,
+   angles nets, aucun dégradé ni halo lumineux. */
 :root {
-  --text: #98a2b8;
-  --text-h: #f1f5fb;
-  --bg: #070b17;
-  --card-bg: rgba(255, 255, 255, 0.04);
-  --card-hover: rgba(255, 255, 255, 0.07);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.16);
-  --code-bg: #0f1628;
-  --accent: #4b93ff;
-  --accent-hover: #2c78ff;
-  --accent-bg: rgba(75, 147, 255, 0.12);
-  --accent-border: rgba(75, 147, 255, 0.35);
-  --gradient: linear-gradient(135deg, #2aa8ff, #2459f0);
-  --gradient-2: linear-gradient(135deg, #5cc0ff, #3a74ff);
-  --glass: rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glow: 0 0 40px rgba(75, 147, 255, 0.18);
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --navy: #021453;          /* bleu marine du logo */
+  --navy-2: #0a1f5c;
+  --ink: #0b1630;           /* titres */
+  --text: #475467;          /* texte courant */
+  --text-h: #0b1630;
+  --muted: #667085;
+  --bg: #ffffff;
+  --bg-alt: #f4f6f9;        /* sections alternées */
+  --card-bg: #ffffff;
+  --card-hover: #ffffff;
+  --border: #dde2ea;
+  --border-hover: #b9c2d0;
+  --code-bg: #eef1f6;
+  --accent: #0328ab;        /* bleu roi du logo */
+  --accent-hover: #021f86;
+  --accent-bg: #eef2fb;
+  --accent-border: #b8c5ec;
+  --on-dark: rgba(255, 255, 255, 0.78);
+  --on-dark-h: #ffffff;
+  --on-dark-border: rgba(255, 255, 255, 0.16);
+
+  /* Anciennes variables conservées, neutralisées (plus d'effets) */
+  --gradient: linear-gradient(var(--accent), var(--accent));
+  --gradient-2: linear-gradient(var(--accent), var(--accent));
+  --glass: #ffffff;
+  --glass-border: var(--border);
+  --glow: 0 1px 2px rgba(11, 22, 48, 0.06);
+  --shadow: 0 1px 3px rgba(11, 22, 48, 0.08);
+
+  --radius: 2px;
 
   --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: 'Plus Jakarta Sans', 'Inter', system-ui, 'Segoe UI', sans-serif;
+  --heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 17px/1.6 var(--sans);
-  letter-spacing: 0.15px;
-  color-scheme: dark;
+  font: 17px/1.65 var(--sans);
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -34,54 +47,6 @@
 
   @media (max-width: 1024px) {
     font-size: 16px;
-  }
-}
-
-[data-theme='light'] {
-  --text: #4b5468;
-  --text-h: #0a1030;
-  --bg: #f8fafd;
-  --card-bg: rgba(10, 16, 48, 0.03);
-  --card-hover: rgba(10, 16, 48, 0.06);
-  --border: rgba(10, 16, 48, 0.09);
-  --border-hover: rgba(10, 16, 48, 0.16);
-  --code-bg: #eef2f9;
-  --accent: #0b4fd8;
-  --accent-hover: #0638b0;
-  --accent-bg: rgba(11, 79, 216, 0.07);
-  --accent-border: rgba(11, 79, 216, 0.25);
-  --gradient: linear-gradient(135deg, #0a8cf0, #0336c4);
-  --gradient-2: linear-gradient(135deg, #3aa7ff, #0b4fd8);
-  --glass: rgba(255, 255, 255, 0.75);
-  --glass-border: rgba(10, 16, 48, 0.08);
-  --glow: 0 0 40px rgba(11, 79, 216, 0.12);
-  --shadow: 0 8px 32px rgba(10, 16, 48, 0.08);
-
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
-    --text: #4b5468;
-    --text-h: #0a1030;
-    --bg: #f8fafd;
-    --card-bg: rgba(10, 16, 48, 0.03);
-    --card-hover: rgba(10, 16, 48, 0.06);
-    --border: rgba(10, 16, 48, 0.09);
-    --border-hover: rgba(10, 16, 48, 0.16);
-    --code-bg: #eef2f9;
-    --accent: #0b4fd8;
-    --accent-hover: #0638b0;
-    --accent-bg: rgba(11, 79, 216, 0.07);
-    --accent-border: rgba(11, 79, 216, 0.25);
-    --gradient: linear-gradient(135deg, #0a8cf0, #0336c4);
-    --gradient-2: linear-gradient(135deg, #3aa7ff, #0b4fd8);
-    --glass: rgba(255, 255, 255, 0.75);
-    --glass-border: rgba(10, 16, 48, 0.08);
-    --glow: 0 0 40px rgba(11, 79, 216, 0.12);
-    --shadow: 0 8px 32px rgba(10, 16, 48, 0.08);
-
-    color-scheme: light;
   }
 }
 
@@ -99,6 +64,13 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--heading);
   font-weight: 600;
   color: var(--text-h);
+  letter-spacing: -0.01em;
+}
+
+/* Petits intertitres (cartes, listes) : sans-serif, plus lisibles */
+h3, h4, h5, h6 {
+  font-family: var(--sans);
+  letter-spacing: -0.005em;
 }
 
 p {
@@ -133,7 +105,7 @@ img {
   left: 10px;
   z-index: 1000;
   padding: 10px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--accent);
   color: #fff;
   font-weight: 600;
@@ -150,7 +122,7 @@ img {
 :focus-visible {
   outline: 2.5px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 main:focus {

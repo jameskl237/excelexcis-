@@ -1,85 +1,71 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
 }
 
 .grid > * {
   height: 100%;
 }
 
-.memberCard {
-  padding: 28px 24px;
+.grid .memberCard {
+  padding: 32px 28px;
   align-items: flex-start;
   text-align: left;
+  border-top: none;
+  border-left: none;
 }
 
-/* Pastille aux initiales (pas de photo : choix de confidentialité) */
+/* Monogramme aux initiales (pas de photo : choix de confidentialité) */
 .monogram {
-  --hue-a: #2aa8ff;
-  --hue-b: #2459f0;
   width: 56px;
   height: 56px;
-  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--hue-a), var(--hue-b));
-  box-shadow: 0 8px 24px rgba(36, 89, 240, 0.25);
-  margin-bottom: 18px;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--navy);
+  margin-bottom: 20px;
 }
 
 .monogram span {
   font-family: var(--heading);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: #fff;
 }
 
-[data-reveal]:hover .monogram {
-  transform: rotate(-4deg) scale(1.05);
-}
-
 .monogram.archives {
-  --hue-a: #f2b45c;
-  --hue-b: #c9772a;
-  box-shadow: 0 8px 24px rgba(201, 119, 42, 0.25);
+  background: #5a3a12;
 }
 
 .monogram.process {
-  --hue-a: #3fd1a3;
-  --hue-b: #149173;
-  box-shadow: 0 8px 24px rgba(20, 145, 115, 0.25);
+  background: #0d4a3c;
 }
 
 .pole {
   display: inline-flex;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 1px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 3px 10px;
-  border-radius: 100px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   color: var(--accent);
-  background: var(--accent-bg);
 }
 
 .pole.archives {
-  color: #d98a2b;
-  background: rgba(217, 138, 43, 0.12);
+  color: #8a5a1c;
 }
 
 .pole.process {
-  color: #19a37f;
-  background: rgba(25, 163, 127, 0.12);
+  color: #13684f;
 }
 
 .name {
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 600;
   margin: 0 0 6px;
   color: var(--text-h);
   line-height: 1.3;

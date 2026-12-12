@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Seo } from '../../components/Seo'
 import { seoFor } from '../../data/seo'
 import { Section } from '../../components/Section/Section'
+import { PageHeader } from '../../components/PageHeader/PageHeader'
 import { Card } from '../../components/Card/Card'
 import { formations } from '../../data/memories'
 import type { Formation } from '../../data/memories'
@@ -44,7 +45,12 @@ export function Memories() {
   return (
     <>
       <Seo {...seoFor('/memories')} />
-      <Section title="Memories" subtitle="Nos formations passées, en images">
+      <PageHeader
+        crumb="Réalisations"
+        title="Nos réalisations"
+        lead="Nos séminaires et interventions passés, en images."
+      />
+      <Section>
         <div className={styles.grid}>
           {formations.map((formation, i) => (
             <FormationCard key={formation.slug} formation={formation} index={i} />

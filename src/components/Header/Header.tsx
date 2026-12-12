@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { cn } from '../../lib/cn'
-import { useTheme } from '../../hooks/useTheme'
 import type { NavLink as NavLinkType } from '../../types'
-import { ThemeToggle } from '../ThemeToggle/ThemeToggle'
 import { Logo } from '../Logo/Logo'
 import styles from './Header.module.css'
 
@@ -19,7 +17,6 @@ const navLinks: NavLinkType[] = [
 export function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { theme, toggle } = useTheme()
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -49,8 +46,6 @@ export function Header() {
         </Link>
 
         <div className={styles.group}>
-          <ThemeToggle theme={theme} onToggle={toggle} />
-
           <button
             className={styles.burger}
             onClick={() => setOpen((v) => !v)}

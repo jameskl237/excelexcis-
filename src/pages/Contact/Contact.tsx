@@ -1,6 +1,7 @@
 import { Seo } from '../../components/Seo'
 import { seoFor } from '../../data/seo'
 import { Section } from '../../components/Section/Section'
+import { PageHeader } from '../../components/PageHeader/PageHeader'
 import { ProjectForm } from '../../components/ProjectForm/ProjectForm'
 import { ContactInfo } from '../../components/ContactInfo/ContactInfo'
 import styles from './Contact.module.css'
@@ -9,11 +10,12 @@ export function Contact() {
   return (
     <>
       <Seo {...seoFor('/contact')} />
-      <Section
-        eyebrow="Contact"
+      <PageHeader
+        crumb="Contact"
         title="Parlons de votre projet"
-        subtitle="Diagnostic, réalisation, accompagnement ou formation : décrivez votre besoin, nous revenons vers vous avec une proposition claire."
-      >
+        lead="Diagnostic, réalisation, accompagnement ou formation : décrivez votre besoin, nous revenons vers vous avec une proposition claire."
+      />
+      <Section>
         <div className={styles.columns}>
           <div className={styles.form} data-reveal>
             <ProjectForm />

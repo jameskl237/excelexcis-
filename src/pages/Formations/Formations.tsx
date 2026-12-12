@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Seo } from '../../components/Seo'
 import { seoFor } from '../../data/seo'
 import { Section } from '../../components/Section/Section'
+import { PageHeader } from '../../components/PageHeader/PageHeader'
 import { OrderForm } from '../../components/OrderForm/OrderForm'
 import { formations } from '../../data/memories'
 import type { Formation } from '../../data/memories'
@@ -65,10 +66,12 @@ export function Formations() {
     <>
       <Seo {...seoFor('/formations')} />
 
-      <Section
+      <PageHeader
+        crumb="Formations"
         title="Nos formations"
-        subtitle="Des séminaires de haut niveau dispensés auprès d'institutions publiques et privées"
-      >
+        lead="Des séminaires de haut niveau dispensés auprès d'institutions publiques et privées, en archivage, technologies et administration."
+      />
+      <Section>
         <div className={styles.statsRow} data-reveal>
           <div className={styles.stat}>
             <span className={styles.statNum}>{pastFormations.length}+</span>

@@ -39,11 +39,13 @@ export function Hero() {
           )
         })}
         <div className={styles.scrim} />
-        <div className={styles.grid} />
       </div>
 
       <div className={styles.inner}>
-        <div className={styles.badge}>Conseil · Technologie · Information · Formation</div>
+        <p className={styles.kicker}>
+          <span className={styles.kickerLine} />
+          Conseil · Technologie · Information · Formation
+        </p>
 
         <h1 className={`${styles.title} rv`}>
           Organiser. <span className={styles.brand}>Digitaliser.</span> Progresser.
@@ -56,7 +58,7 @@ export function Hero() {
         </p>
 
         <div className={`${styles.actions} rv rv-d2`}>
-          <Button as="link" to="/contact?service=diagnostic" variant="primary" size="lg">
+          <Button as="link" to="/contact?service=diagnostic" variant="primary" size="lg" className={styles.primaryBtn}>
             Demander un diagnostic
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </Button>
@@ -64,21 +66,18 @@ export function Hero() {
             Découvrir nos services
           </Button>
         </div>
+      </div>
 
-        <nav className={`${styles.poles} rv rv-d2`} aria-label="Nos pôles">
+      <nav className={styles.poles} aria-label="Nos pôles">
+        <div className={styles.polesInner}>
           {services.map((s) => (
             <Link key={s.slug} to={`/services/${s.slug}`} className={styles.pole}>
               <span className={styles.poleNum}>{s.number}</span>
-              {s.title}
+              <span className={styles.poleTitle}>{s.title}</span>
             </Link>
           ))}
-        </nav>
-      </div>
-
-      <div className={styles.cue}>
-        <span>Découvrir</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </div>
+        </div>
+      </nav>
     </section>
   )
 }

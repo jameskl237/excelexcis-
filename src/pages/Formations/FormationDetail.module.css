@@ -12,16 +12,20 @@
 .infoGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 0;
   margin-bottom: 32px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
 }
 
 .infoCard {
-  padding: 20px;
-  border-radius: 14px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
+  padding: 22px;
+  background: #fff;
   text-align: center;
+}
+
+.infoCard + .infoCard {
+  border-left: 1px solid var(--border);
 }
 
 .infoLabel {
@@ -30,7 +34,7 @@
   font-weight: 600;
   color: var(--accent);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.12em;
   margin-bottom: 6px;
 }
 
@@ -56,11 +60,11 @@
 .theme {
   font-size: 13px;
   font-weight: 500;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 1px solid var(--accent-border);
+  color: var(--text-h);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
   padding: 6px 14px;
-  border-radius: 100px;
+  border-radius: var(--radius);
 }
 
 .description {
