@@ -23,7 +23,7 @@ const managed = [
 
 for (const page of pagesSeo) {
   const url = `${SITE}${page.path}`
-  const img = `${SITE}${page.image ?? '/og-image.jpg'}`
+  const img = `${SITE}${page.image ?? '/og-image.jpg?v=2'}`
   let html = base
   for (const re of managed) html = html.replace(re, '')
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(page.title)}</title>`)

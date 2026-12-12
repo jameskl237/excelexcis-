@@ -47,6 +47,14 @@
   .slide { transition: opacity 1s ease; transform: none; }
 }
 
+/* Sur ordinateur, la barre de contact (38 px) précède le menu :
+   le bandeau des pôles reste visible sans défiler */
+@media (min-width: 961px) {
+  .hero {
+    min-height: calc(100svh - 38px);
+  }
+}
+
 .inner {
   flex: 1;
   display: flex;

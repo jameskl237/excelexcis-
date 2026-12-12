@@ -37,7 +37,7 @@ export function Services() {
         <WaysOfWorking />
       </Section>
 
-      <Section eyebrow="Questions fréquentes" title="Vous vous demandez peut-être…" variant="alt">
+      <Section eyebrow="Questions fréquentes" title="Réponses à vos questions" variant="alt">
         <Faq />
       </Section>
 

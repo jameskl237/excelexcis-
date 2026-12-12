@@ -27,14 +27,14 @@ export const pagesSeo: PageSeo[] = [
     path: `/services/${s.slug}`,
     title: `${s.title} — Excelcis Group`,
     description: s.summary,
-    image: `/og/${s.slug}.jpg`,
+    image: `/og/${s.slug}.jpg?v=2`,
   })),
   {
     path: '/formations',
     title: 'Formations professionnelles — Excelcis Group',
     description:
       'Séminaires et formations sur mesure : archives, outils documentaires, IA, bureautique, communication digitale et organisation professionnelle. Intra, inter, présentiel ou à distance.',
-    image: '/og/formation.jpg',
+    image: '/og/formation.jpg?v=2',
   },
   {
     path: '/memories',

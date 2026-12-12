@@ -1,6 +1,7 @@
 import cesLogo from '../../../../assets/images/institutions/ces.png'
 import csphLogo from '../../../../assets/images/institutions/csph.png'
 import { references } from '../../../../data/company'
+import { Link } from 'react-router-dom'
 import { CountUp } from '../../../../components/CountUp/CountUp'
 import styles from './Trust.module.css'
 
@@ -68,6 +69,9 @@ export function Trust() {
           {otherReferences.map((r) => (
             <li key={r} className={styles.ref}>{r}</li>
           ))}
+          <li className={`${styles.ref} ${styles.refMore}`}>
+            <Link to="/memories">Nos réalisations →</Link>
+          </li>
         </ul>
 
         <div className={styles.stats}>

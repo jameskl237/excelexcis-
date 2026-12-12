@@ -6,7 +6,7 @@ export function Products() {
     <Section
       id="solutions"
       eyebrow="Nos solutions"
-      title="Et bien d'autres outils"
+      title="Des solutions logicielles éprouvées"
       subtitle="Vente en ligne, gestion d'entreprise, veille, gestion de flotte : présentation des fonctionnalités et démonstration selon votre besoin."
     >
       <ProductGrid exclude={['archif']} />

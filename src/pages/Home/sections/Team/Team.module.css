@@ -37,12 +37,9 @@
   color: #fff;
 }
 
-.monogram.archives {
-  background: #5a3a12;
-}
-
+.monogram.archives,
 .monogram.process {
-  background: #0d4a3c;
+  background: var(--navy);
 }
 
 .pole {
@@ -55,12 +52,9 @@
   color: var(--accent);
 }
 
-.pole.archives {
-  color: #8a5a1c;
-}
-
+.pole.archives,
 .pole.process {
-  color: #13684f;
+  color: var(--accent);
 }
 
 .name {

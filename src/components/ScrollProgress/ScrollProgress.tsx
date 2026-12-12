@@ -24,7 +24,6 @@ export function ScrollProgress({ lenis }: ScrollProgressProps) {
   return (
     <div className={styles.progress} role="progressbar" aria-valuenow={Math.round(progress * 100)}>
       <div className={styles.bar} style={{ transform: `scaleX(${progress})` }} />
-      <span className={styles.label}>{Math.round(progress * 100)}%</span>
     </div>
   )
 }

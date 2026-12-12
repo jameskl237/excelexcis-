@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { cn } from '../../lib/cn'
 import type { NavLink as NavLinkType } from '../../types'
 import { Logo } from '../Logo/Logo'
+import { company } from '../../data/company'
 import styles from './Header.module.css'
 
 const navLinks: NavLinkType[] = [
@@ -39,6 +40,16 @@ export function Header() {
   const transparent = pathname === '/' && !scrolled && !open
 
   return (
+    <>
+    <div className={styles.topbar}>
+      <div className={styles.topbarInner}>
+        <span>{company.city} · Interventions au Cameroun, en Afrique et à l'international</span>
+        <span className={styles.topbarLinks}>
+          <a href={`tel:${company.phones[0].tel}`}>{company.phones[0].label}</a>
+          <a href={`mailto:${company.email}`}>{company.email}</a>
+        </span>
+      </div>
+    </div>
     <header className={cn(styles.header, transparent && styles.transparent)}>
       <div className={styles.inner}>
         <Link to="/" className={styles.logo} aria-label="Excelcis Group — accueil">
@@ -76,5 +87,6 @@ export function Header() {
         </nav>
       </div>
     </header>
+    </>
   )
 }

@@ -26,7 +26,7 @@ export function Home() {
       <Portfolio />
       <WorkWithUs />
       <Team />
-      <Section id="faq" eyebrow="Questions fréquentes" title="Vous vous demandez peut-être…" variant="alt">
+      <Section id="faq" eyebrow="Questions fréquentes" title="Réponses à vos questions" variant="alt">
         <Faq />
       </Section>
       <Contact />
