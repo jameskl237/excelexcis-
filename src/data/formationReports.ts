@@ -30,14 +30,14 @@ export const formationReports: Record<string, FormationReport> = {
   'seminaire-de-formation-sur-optimisation-de-la-performance-organisationnelle-avec-les-outils-de-l-ia-avec-la-csph': {
     title: "Optimisation de la performance organisationnelle des assistants par les outils de l'intelligence artificielle",
     client: 'CSPH',
-    date: '2026-04-22',
-    periode: 'Du 22 au 24 avril 2026',
+    date: '2026-04-28',
+    periode: 'Du 28 au 30 avril 2026',
     lieu: 'Kribi, Région du Sud',
     duree: '3 jours',
     participants: 13,
     formateur: 'Marlyne Majolie Samo Ndabidjang & David Andreas Njandjeu Lahakio',
     contexte: [
-      "Dans le cadre du renforcement des capacités professionnelles, un séminaire de formation s'est tenu du 22 au 24 avril 2026 à Kribi, à l'initiative du cabinet Green Light, au profit du personnel assistant de la CSPH (Caisse de Stabilisation des Prix des Hydrocarbures).",
+      "Dans le cadre du renforcement des capacités professionnelles, un séminaire de formation s'est tenu du 28 au 30 avril 2026 à Kribi, à l'initiative du cabinet Green Light, au profit du personnel assistant de la CSPH (Caisse de Stabilisation des Prix des Hydrocarbures).",
       "Il visait à améliorer l'automatisation des emails, agendas et comptes rendus de réunions, la production de documents professionnels de qualité en temps réduit, le pilotage de flux de travail optimisés grâce à l'IA, et l'élaboration d'un plan d'intégration de l'IA applicable immédiatement.",
       "Dans un contexte où les organisations publiques doivent gagner en efficacité, cette formation répond à un besoin stratégique de développement des compétences organisationnelles.",
     ],
