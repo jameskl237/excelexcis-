@@ -5,8 +5,11 @@ import { PageHeader } from '../../components/PageHeader/PageHeader'
 import { Section } from '../../components/Section/Section'
 import { Button } from '../../components/Button/Button'
 import { photos } from '../../data/photos'
-import { academieFacts, courses, formats, packEntreprise, waLink } from '../../data/academie'
+import { academieFacts, courses, formats, notifyAll, packEntreprise, waLink } from '../../data/academie'
 import styles from './Academie.module.css'
+
+const available = courses.filter((c) => c.status === 'disponible')
+const upcoming = courses.filter((c) => c.status === 'bientot')
 
 /** Académie Excelcis Group : catalogue des formations en ligne et en présentiel. */
 export function Academie() {
@@ -40,27 +43,34 @@ export function Academie() {
         id="catalogue"
         eyebrow="Catalogue"
         title="Nos formations"
-        subtitle="Chaque thématique a sa page, avec son programme, ses formules et l'inscription en trois étapes par Mobile Money."
+        subtitle="Une formation disponible dès aujourd'hui, en document ou en vidéo, avec inscription en trois étapes par Mobile Money. D'autres thématiques arrivent."
       >
-        <div className={styles.courses}>
-          {courses.map((c) => (
-            <article key={c.number} className={`${styles.course} ${c.status === 'disponible' ? styles.courseOn : ''}`} data-reveal>
-              <div className={styles.courseTop}>
-                <span className={styles.courseNum}>{c.number}</span>
-                <span className={c.status === 'disponible' ? styles.tagOn : styles.tag}>
-                  {c.status === 'disponible' ? 'Disponible' : 'Bientôt'}
-                </span>
-              </div>
+        {available.map((c) => (
+          <Link key={c.number} to={c.href ?? '/academie'} className={styles.featured} data-reveal>
+            <img src={photos.csphPrompt.src} alt="Module « L'Art du Prompt » présenté lors d'un atelier IA" loading="lazy" />
+            <div className={styles.featuredBody}>
+              <span className={styles.tagOn}>Disponible</span>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
               <p className={styles.courseMeta}>{c.meta}</p>
-              {c.href ? (
-                <Link to={c.href} className={styles.courseCta}>Découvrir la formation →</Link>
-              ) : (
-                <a href={waLink(c.notify ?? '')} target="_blank" rel="noopener noreferrer" className={styles.courseCta}>Être prévenu(e) →</a>
-              )}
-            </article>
-          ))}
+              <span className={styles.featuredCta}>Découvrir la formation →</span>
+            </div>
+          </Link>
+        ))}
+
+        <div className={styles.upcoming} data-reveal>
+          <div className={styles.upcomingHead}>
+            <h3>En préparation</h3>
+            <a href={waLink(notifyAll)} target="_blank" rel="noopener noreferrer" className={styles.upcomingCta}>Être prévenu(e) du lancement →</a>
+          </div>
+          <ul>
+            {upcoming.map((c) => (
+              <li key={c.number}>
+                <strong>{c.title}</strong>
+                <span>{c.text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 

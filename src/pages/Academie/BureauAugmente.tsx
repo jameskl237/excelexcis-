@@ -8,6 +8,7 @@ import { Button } from '../../components/Button/Button'
 import { Faq } from '../../components/Faq/Faq'
 import { photos } from '../../data/photos'
 import { bureau, paiement, waLink } from '../../data/academie'
+import { PoleIcon } from '../../components/PoleIcon'
 import styles from './BureauAugmente.module.css'
 
 const WA_INSCRIPTION = 'Bonjour, je souhaite m’inscrire à la formation Le Bureau Augmenté.'
@@ -117,9 +118,31 @@ export function BureauAugmente() {
         </div>
       </Section>
 
+      {/* Pour les entreprises */}
+      <section className={styles.team}>
+        <div className={styles.teamInner}>
+          <div className={styles.teamText}>
+            <p className={styles.teamKicker}>Pour les entreprises</p>
+            <h2>{bureau.equipe.title}</h2>
+            <p>{bureau.equipe.text}</p>
+          </div>
+          <div className={styles.teamOffers}>
+            {bureau.equipe.offers.map((o) => (
+              <div key={o.name} className={styles.teamOffer}>
+                <div className={styles.teamOfferHead}><strong>{o.name}</strong><span>{o.price}</span></div>
+                <p>{o.detail}</p>
+              </div>
+            ))}
+            <Button as="a" href={waLink(bureau.equipe.wa)} target="_blank" rel="noopener noreferrer" variant="primary" size="lg" className={styles.btnWhite}>
+              Demander une proposition pour mon équipe
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* Vidéo : leçon 1 offerte */}
       <Section id="video" eyebrow="Leçon 1 offerte" title="Les cours aussi en vidéo"
-        subtitle="Pour ceux qui apprennent mieux en regardant : chaque leçon expliquée en vidéo, avec démonstration à l'écran.">
+        subtitle="Pour ceux qui apprennent mieux en regardant : chaque leçon expliquée en vidéo courte, avec démonstrations animées.">
         <div className={styles.video}>
           <video controls preload="none" playsInline poster={bureau.freePoster} src={bureau.freeVideo} className={styles.player}>
             Votre navigateur ne lit pas cette vidéo.
@@ -189,6 +212,19 @@ export function BureauAugmente() {
             <p>Excelcis Group accompagne institutions, ministères, sociétés et entreprises d'État dans la gouvernance documentaire, l'archivage, la dématérialisation et l'usage des outils d'IA.</p>
             <p>Plus de 120 professionnels formés en 2026. Cette formation reprend l'atelier « Optimisation des performances avec les outils de l'IA », le plus demandé du cabinet en 2026, adapté pour être suivi en ligne, à votre rythme.</p>
             <Link to="/memories/seminaire-de-formation-sur-optimisation-de-la-performance-organisationnelle-avec-les-outils-de-l-ia-avec-la-csph" className={styles.whoLink}>Voir le compte rendu de l'atelier →</Link>
+          </div>
+        </div>
+      </Section>
+
+      {/* Données sensibles : passerelle vers l'IA locale */}
+      <Section>
+        <div className={styles.local}>
+          <span className={styles.localIcon}><PoleIcon name="brain" /></span>
+          <div>
+            <p className={styles.localKicker}>Et pour vos données sensibles ?</p>
+            <h2>Après la formation, passez à l'IA locale</h2>
+            <p>La formation s'appuie sur les assistants grand public, en leur confiant uniquement des informations non sensibles : c'est l'objet de la leçon « Protéger les données ». Pour les dossiers confidentiels de votre structure, Excelcis Group installe une IA locale sur votre propre serveur, reliée à vos procédures et à vos documents : vos données ne sortent pas de l'entreprise.</p>
+            <Link to="/services/ia-locale" className={styles.localLink}>Découvrir l'IA locale →</Link>
           </div>
         </div>
       </Section>

@@ -100,6 +100,15 @@ export function ServiceDetail() {
             <p className={styles.outcomeText}>{service.outcome}</p>
           </div>
 
+          {service.slug === 'formation' && (
+            <Link to="/academie" className={styles.academie} data-reveal>
+              <span className={styles.academieTag}>Académie Excelcis Group · formation en ligne</span>
+              <strong>Le Bureau Augmenté : l'IA au service de la journée de bureau</strong>
+              <span>10 leçons en document ou en vidéo, la première offerte, et un pack entreprise en présentiel pour vos équipes.</span>
+              <span className={styles.academieGo}>Découvrir l'Académie →</span>
+            </Link>
+          )}
+
           {service.products && service.products.length > 0 && (
             <div className={styles.products}>
               <h2 className={styles.productsTitle} data-reveal>Solutions associées</h2>

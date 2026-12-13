@@ -12,7 +12,7 @@ export const paiement = {
 
 export const academieFacts = [
   { value: '120+', label: 'professionnels formés en 2026' },
-  { value: '4', label: 'thématiques' },
+  { value: '10', label: 'leçons en ligne, la première offerte' },
   { value: '3', label: 'villes en présentiel : Yaoundé, Douala, Kribi' },
 ]
 
@@ -63,9 +63,13 @@ export const courses: AcademieCourse[] = [
 
 export const formats = [
   { title: 'Document', text: 'Les leçons en Word et PDF, avec situations de travail, exercices, modèles et test final.' },
-  { title: 'Vidéo', text: 'Chaque leçon expliquée en vidéo de 5 à 10 minutes, avec démonstration à l’écran.' },
+  { title: 'Vidéo', text: 'Chaque leçon expliquée en vidéo courte de 3 à 4 minutes, avec démonstrations animées.' },
   { title: 'Présentiel', text: 'Pour les entreprises : dans vos locaux, ou à Yaoundé, Douala ou Kribi, avec attestation pour chaque participant.' },
 ]
+
+/** Message unique pour être prévenu(e) des prochaines formations */
+export const notifyAll =
+  "Bonjour, je souhaite être prévenu(e) du lancement des prochaines formations de l'Académie Excelcis Group (Secrétariat efficace, Bureau zéro papier, Hygiène numérique et cybersécurité)."
 
 export const packEntreprise = {
   text: 'Pack entreprise : 10 employés formés aux 15 leçons en 5 jours, en présentiel dans vos locaux ou à Yaoundé, Douala ou Kribi. Support de formation et attestation remis à chaque participant. Hébergement du personnel non compris.',
@@ -78,7 +82,7 @@ export const bureau = {
   title: 'Le Bureau Augmenté',
   price: 35000,
   freeVideo: '/academie-media/lecon01.mp4',
-  freePoster: '/academie-media/lecon01.jpg',
+  freePoster: '/academie-media/lecon01.jpg?v=2',
   facts: [
     { value: '120+', label: 'professionnels formés en 2026' },
     { value: '10', label: 'leçons en accès individuel' },
@@ -108,14 +112,14 @@ export const bureau = {
     { title: 'Comptables, RH, chargés d’études', text: 'Tableaux, rapports, e-mails et traduction, avec une méthode de vérification fiable.' },
   ],
   videoPoints: [
-    'Une vidéo courte de 5 à 10 minutes par leçon',
-    'Démonstrations à l’écran, étape par étape',
+    'Une vidéo courte de 3 à 4 minutes par leçon',
+    'Démonstrations animées, étape par étape',
     'Accessible sur téléphone et ordinateur, à revoir autant de fois que nécessaire',
     'Le support Word et PDF inclus pour garder l’essentiel sous la main',
   ],
   formules: [
     {
-      flag: 'Le plus choisi', name: 'Accès individuel', price: '35 000', unit: 'FCFA',
+      flag: 'Recommandé', name: 'Accès individuel', price: '35 000', unit: 'FCFA',
       items: ['10 leçons complètes en Word et PDF', '10 demandes prêtes à copier', 'Test final et corrigé', '5 modèles prêts à l’emploi'],
       cta: 'Je m’inscris maintenant',
       wa: 'Bonjour, je souhaite m’inscrire à la formation Le Bureau Augmenté (accès individuel, 35 000 FCFA).',
@@ -141,6 +145,15 @@ export const bureau = {
       wa: 'Bonjour, notre entreprise souhaite le pack entreprise Le Bureau Augmenté (4 500 000 FCFA pour 5 jours).',
     },
   ] as { flag: string; name: string; price: string; unit: string; items: string[]; note?: string; cta: string; wa: string; main?: boolean }[],
+  equipe: {
+    title: 'Votre entreprise peut prendre la formation en charge',
+    text: 'Vous formez un service ou toute une structure ? Deux formules sont pensées pour les équipes :',
+    offers: [
+      { name: 'Pack équipe', price: '300 000 FCFA', detail: '10 accès individuels, soit 30 000 FCFA par personne, et une séance de questions-réponses en direct.' },
+      { name: 'Pack entreprise', price: '4 500 000 FCFA', detail: '10 employés formés aux 15 leçons en 5 jours, en présentiel, sur les documents de votre structure, avec attestation.' },
+    ],
+    wa: "Bonjour, je souhaite une proposition pour former une équipe avec la formation Le Bureau Augmenté.",
+  },
   faq: [
     { q: 'Je ne suis pas à l’aise avec l’informatique. Est-ce pour moi ?', a: 'Oui. La formation part de zéro, sans jargon. Un téléphone ou un ordinateur et une connexion internet suffisent.' },
     { q: 'Faut-il payer un abonnement à un outil d’IA ?', a: 'Non. Tous les exercices se font avec les versions gratuites des principaux assistants. Vous déciderez ensuite si une version payante vous est utile.' },

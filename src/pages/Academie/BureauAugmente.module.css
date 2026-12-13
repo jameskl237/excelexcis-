@@ -118,3 +118,32 @@
   .plans, .program { grid-template-columns: 1fr; }
   .simResult strong { font-size: 52px; }
 }
+
+/* Bloc « Pour les entreprises » */
+.team { background: var(--navy); color: rgba(255, 255, 255, 0.8); }
+.teamInner { max-width: 1160px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+.teamKicker { font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #a9bcff; margin: 0 0 14px; }
+.teamText h2 { color: #fff; font-size: 34px; margin: 0 0 14px; line-height: 1.2; }
+.teamText p { margin: 0; font-size: 16.5px; line-height: 1.7; }
+.teamOffers { display: grid; gap: 14px; justify-items: start; }
+.teamOffer { width: 100%; padding: 20px 22px; border: 1px solid rgba(255, 255, 255, 0.18); border-left: 3px solid #a9bcff; }
+.teamOfferHead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 6px; }
+.teamOfferHead strong { color: #fff; font-size: 17px; }
+.teamOfferHead span { font-family: var(--heading); font-size: 20px; color: #fff; white-space: nowrap; }
+.teamOffer p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+.teamOffers .btnWhite { margin-top: 6px; }
+
+/* Encart IA locale */
+.local { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; padding: 36px 40px; border: 1px solid var(--border); border-left: 4px solid var(--navy); background: var(--bg-alt); }
+.localIcon { width: 56px; height: 56px; display: grid; place-items: center; background: var(--navy); color: #fff; }
+.localIcon svg { width: 28px; height: 28px; }
+.localKicker { font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+.local h2 { font-size: 28px; margin: 0 0 12px; }
+.local p { font-size: 16px; line-height: 1.75; margin: 0 0 14px; max-width: 760px; }
+.localLink { font-weight: 600; color: var(--accent); text-decoration: none; }
+.localLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .teamInner { grid-template-columns: 1fr; gap: 32px; padding: 56px 20px; }
+  .local { grid-template-columns: 1fr; padding: 28px 24px; }
+}
