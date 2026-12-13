@@ -19,7 +19,7 @@ export function Academie() {
       <PageHeader
         crumb="Académie"
         title="Apprenez les métiers du bureau moderne"
-        lead="Des formations pratiques en document, en vidéo et en présentiel, conçues par un cabinet spécialisé en gouvernance documentaire, archivage, dématérialisation et outils d'IA."
+        lead="Des formations pratiques en document, avec un formateur en visio et en présentiel, conçues par un cabinet spécialisé en gouvernance documentaire, archivage, dématérialisation et outils d'IA."
         photo={photos.csphAteliers}
       >
         <Button as="a" href="#catalogue" variant="primary" size="lg" className={styles.btnWhite}>Voir les formations</Button>
@@ -43,7 +43,7 @@ export function Academie() {
         id="catalogue"
         eyebrow="Catalogue"
         title="Nos formations"
-        subtitle="Une formation disponible dès aujourd'hui, en document ou en vidéo, avec inscription en trois étapes par Mobile Money. D'autres thématiques arrivent."
+        subtitle="Une formation disponible dès aujourd'hui, en document ou avec un formateur, avec inscription en trois étapes par Mobile Money. D'autres thématiques arrivent."
       >
         {available.map((c) => (
           <Link key={c.number} to={c.href ?? '/academie'} className={styles.featured} data-reveal>

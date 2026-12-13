@@ -203,7 +203,7 @@ export function BureauAugmente() {
 
       {/* Formules */}
       <Section id="formules" eyebrow="Formules" title="Choisissez votre formule"
-        subtitle="En document, en vidéo, pour votre service ou pour toute votre entreprise." variant="alt">
+        subtitle="En document, avec un formateur, pour votre service ou pour toute votre entreprise." variant="alt">
         <div className={styles.plans}>
           {bureau.formules.map((f) => (
             <article key={f.name} className={`${styles.plan} ${f.main ? styles.planMain : ''}`}>
@@ -243,7 +243,7 @@ export function BureauAugmente() {
           <li>
             <span className={styles.signupNum}>3</span>
             <h3>Recevez votre formation</h3>
-            <p>Vous recevez la formation complète en Word et PDF par WhatsApp ou par e-mail, et vous commencez aussitôt.</p>
+            <p>Vous recevez la formation complète en Word et PDF par WhatsApp ou par e-mail, et vous commencez aussitôt. Avec la formule accompagnée, vous recevez aussi le calendrier des séances avec le formateur.</p>
           </li>
         </ol>
       </Section>

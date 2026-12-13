@@ -104,7 +104,7 @@ export function ServiceDetail() {
             <Link to="/academie" className={styles.academie} data-reveal>
               <span className={styles.academieTag}>Académie Excelcis Group · formation en ligne</span>
               <strong>Le Bureau Augmenté : l'IA au service de la journée de bureau</strong>
-              <span>10 leçons en document ou en vidéo, la première offerte, et un pack entreprise en présentiel pour vos équipes.</span>
+              <span>10 leçons en document, des séances avec un formateur, la première leçon offerte, et un pack entreprise en présentiel pour vos équipes.</span>
               <span className={styles.academieGo}>Découvrir l'Académie →</span>
             </Link>
           )}

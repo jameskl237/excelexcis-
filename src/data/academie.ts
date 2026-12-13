@@ -1,4 +1,5 @@
-// Académie Excelcis Group : formations en ligne (document, vidéo) et en présentiel.
+// Académie Excelcis Group : formations en document, avec formateur (visio) et en présentiel.
+// Les vidéos seront tournées plus tard avec les formateurs : aucune n'est vendue pour l'instant.
 // Textes repris de la page « Le Bureau Augmenté » fournie par l'équipe (décembre 2026).
 
 const WA = '237693427913'
@@ -32,7 +33,7 @@ export const courses: AcademieCourse[] = [
     status: 'disponible',
     title: 'Le Bureau Augmenté',
     text: "Courriers, e-mails, comptes rendus, synthèses, Excel et PowerPoint : travailler deux fois plus vite avec les outils de l'intelligence artificielle.",
-    meta: '10 leçons · document · vidéo · leçon 1 offerte',
+    meta: '10 leçons en document · séances avec un formateur · leçon 1 offerte',
     href: '/academie/le-bureau-augmente',
   },
   {
@@ -63,7 +64,7 @@ export const courses: AcademieCourse[] = [
 
 export const formats = [
   { title: 'Document', text: 'Les leçons en Word et PDF, avec situations de travail, exercices, modèles et test final.' },
-  { title: 'Vidéo', text: 'Chaque leçon expliquée en vidéo courte de 3 à 4 minutes, avec démonstrations animées.' },
+  { title: 'Avec formateur', text: 'Des séances en visio avec un formateur, en petit groupe, pour poser vos questions et pratiquer sur vos propres dossiers.' },
   { title: 'Présentiel', text: 'Pour les entreprises : dans vos locaux, ou à Yaoundé, Douala ou Kribi, avec attestation pour chaque participant.' },
 ]
 
@@ -157,10 +158,10 @@ export const bureau = {
       main: true,
     },
     {
-      flag: 'Vidéo', name: 'Formule vidéo', price: '50 000', unit: 'FCFA',
-      items: ['10 leçons en vidéo', '10 leçons complètes en Word et PDF', '10 demandes prêtes à copier', 'Test final, corrigé et 5 modèles'],
+      flag: 'Avec formateur', name: 'Formule accompagnée', price: '50 000', unit: 'FCFA',
+      items: ['10 leçons complètes en Word et PDF', 'Séances en visio avec un formateur, en petit groupe', 'Dates des séances fixées selon les disponibilités des formateurs', '10 demandes prêtes à copier, test final et 5 modèles'],
       cta: 'Je m’inscris',
-      wa: 'Bonjour, je souhaite m’inscrire à la formule vidéo Le Bureau Augmenté (50 000 FCFA).',
+      wa: 'Bonjour, je souhaite m’inscrire à la formule accompagnée avec formateur Le Bureau Augmenté (50 000 FCFA).',
     },
     {
       flag: 'Service', name: 'Pack équipe', price: '300 000', unit: 'FCFA',

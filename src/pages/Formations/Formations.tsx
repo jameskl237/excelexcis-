@@ -98,7 +98,7 @@ export function Formations() {
         <Link to="/academie" className={styles.academie} data-reveal>
           <span className={styles.academieTag}>Nouveau · Académie Excelcis Group</span>
           <strong>Le Bureau Augmenté : l'IA au service de votre journée de bureau</strong>
-          <span>Formation en ligne (document ou vidéo) et en présentiel, leçon 1 offerte. Dès 35 000 FCFA.</span>
+          <span>En document, avec un formateur en visio ou en présentiel, leçon 1 offerte. Dès 35 000 FCFA.</span>
           <span className={styles.academieGo}>Découvrir l'Académie →</span>
         </Link>
 
