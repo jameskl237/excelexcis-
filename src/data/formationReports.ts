@@ -127,6 +127,7 @@ export const formationReports: Record<string, FormationReport> = {
       "Remise d'attestation",
       'Participantes à la formation',
       "Remise d'attestation",
+      "Module « L'Art du Prompt : parler à l'IA comme à un expert », présenté par notre formateur",
     ],
   },
   'performance-individuelle-et-collective-ces-mbalmayo-2026': {

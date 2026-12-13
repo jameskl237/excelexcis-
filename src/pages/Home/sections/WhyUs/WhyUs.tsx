@@ -57,7 +57,7 @@ export function WhyUs() {
           />
           <figcaption className={styles.caption}>
             <span>Sur le terrain</span>
-            Séminaire « Administration zéro papier » avec la CDEC, décembre 2026
+            Séminaire « Administration zéro papier » avec la CDEC, septembre 2026
           </figcaption>
         </figure>
       </div>

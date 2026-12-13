@@ -33,6 +33,10 @@ const institutions: Institution[] = [
 const featured = new Set(['Conseil constitutionnel', 'Conseil économique et social', 'CSPH'])
 const otherReferences = references.filter((r) => !featured.has(r))
 
+// La case « Nos réalisations » complète la dernière ligne du mur (6, 4, 3 ou 2 colonnes selon l'écran)
+const fill = (cols: number) => cols - (otherReferences.length % cols)
+const fillVars = { '--r6': fill(6), '--r4': fill(4), '--r3': fill(3), '--r2': fill(2) } as React.CSSProperties
+
 const stats = [
   { value: '16 ans', label: "d'expérience en archivage pour notre archiviste principale" },
   { value: '100+', label: 'professionnels formés' },
@@ -69,7 +73,7 @@ export function Trust() {
           {otherReferences.map((r) => (
             <li key={r} className={styles.ref}>{r}</li>
           ))}
-          <li className={`${styles.ref} ${styles.refMore}`}>
+          <li className={`${styles.ref} ${styles.refMore}`} style={fillVars}>
             <Link to="/memories">Nos réalisations →</Link>
           </li>
         </ul>

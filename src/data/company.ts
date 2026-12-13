@@ -30,6 +30,8 @@ export const references: string[] = [
   'MINEFOP',
   'FODER',
   'SOPECAM',
+  'SONARA',
+  'CNPBM',
 ]
 
 export const sectors: string[] = [

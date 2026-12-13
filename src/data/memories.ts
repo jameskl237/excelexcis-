@@ -9,6 +9,8 @@ export interface FormationMeta {
   periode: string
   partenaire?: string
   intro?: string
+  /** Toujours affichée en premier (réalisation mise en avant) */
+  pinned?: boolean
 }
 
 export interface Formation {
@@ -24,11 +26,39 @@ const folderMeta: Record<string, FormationMeta> = {
   'seminaire-administration-zero-papier-cdec-2026': {
     title: 'Séminaire « Administration zéro papier » avec la CDEC',
     client: 'CDEC',
-    date: '2026-12-09',
-    periode: 'Décembre 2026',
+    date: '2026-09-01',
+    periode: 'Septembre 2026',
     partenaire: 'cabinet Green Light',
     intro:
-      "Séminaire de formation « Administration zéro papier » au profit du personnel de la CDEC. Les formateurs d'Excelcis Group sont intervenus aux côtés du cabinet Green Light, spécialiste de la gouvernance documentaire.",
+      "Séminaire de formation « Administration zéro papier » au profit du personnel de la CDEC : organisation des documents, outils de dématérialisation et circuits de validation, avec un guide pratique de l'archivage remis à chaque participant. Les formateurs d'Excelcis Group sont intervenus aux côtés du cabinet Green Light, spécialiste de la gouvernance documentaire.",
+    pinned: true,
+  },
+  'formation-ged-et-archivage-electronique-sonara-2026': {
+    title: 'GED et archivage électronique (SAE) avec la SONARA',
+    client: 'SONARA',
+    date: '2026-11-01',
+    periode: 'Novembre 2026',
+    partenaire: 'cabinet Green Light',
+    intro:
+      "Formation des équipes de la SONARA à la gestion électronique des documents et à l'archivage électronique, pour passer du papier au document numérique fiable. Numériser, ce n'est pas seulement scanner : résolution, format PDF/A, reconnaissance de texte (OCR), classement et conservation.",
+  },
+  'archives-et-bibliotheque-numeriques-cnpbm-2025': {
+    title: 'CNPBM : archives et bibliothèque passent au numérique',
+    client: 'CNPBM',
+    date: '2025-02-01',
+    periode: 'Février – mai 2025',
+    partenaire: 'cabinet Green Light',
+    intro:
+      "Pour la Commission nationale pour la promotion du bilinguisme et du multiculturalisme : Alfresco pour gérer les archives et PMB pour la bibliothèque, installés et paramétrés par notre équipe, avec une chaîne de numérisation, la saisie des ouvrages et la documentation. Trois jours de formation à la gestion des archives ont ensuite été animés pour les agents.",
+  },
+  'mediatheque-du-feicom-pmb-2025': {
+    title: 'Médiathèque du FEICOM : déploiement de PMB et formation des agents',
+    client: 'FEICOM',
+    date: '2025-02-01',
+    periode: 'Février 2025',
+    partenaire: 'cabinet Green Light',
+    intro:
+      "Déploiement du logiciel documentaire PMB pour le réseau des médiathèques du FEICOM : paramétrage du module d'administration, mise en ligne du catalogue, puis formation des agents à son utilisation.",
   },
 }
 
@@ -78,7 +108,8 @@ function groupByFolder(): Formation[] {
       }
     })
     .sort((a, b) => {
-      // Les plus récentes d'abord (compte rendu ou fiche courte), puis les autres
+      // Réalisation épinglée d'abord, puis les plus récentes (compte rendu ou fiche courte)
+      if (a.meta?.pinned !== b.meta?.pinned) return a.meta?.pinned ? -1 : 1
       const da = a.report?.date ?? a.meta?.date
       const db = b.report?.date ?? b.meta?.date
       if (da && db) return db.localeCompare(da)

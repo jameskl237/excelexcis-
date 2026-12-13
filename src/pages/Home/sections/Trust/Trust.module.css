@@ -171,6 +171,7 @@
 
 /* Dernière case : lien vers les réalisations (complète la grille) */
 .ref.refMore {
+  grid-column: span var(--r6, 1);
   font-family: var(--sans);
   font-size: 13.5px;
   font-weight: 600;
@@ -191,11 +192,19 @@
   .refs {
     grid-template-columns: repeat(4, 1fr);
   }
+
+  .ref.refMore {
+    grid-column: span var(--r4, 1);
+  }
 }
 
 @media (max-width: 640px) {
   .refs {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ref.refMore {
+    grid-column: span var(--r3, 1);
   }
 
   .ref {
@@ -206,6 +215,10 @@
 @media (max-width: 420px) {
   .refs {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ref.refMore {
+    grid-column: span var(--r2, 1);
   }
 }
 
