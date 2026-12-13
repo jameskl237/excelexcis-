@@ -10,6 +10,7 @@ const navLinks: NavLinkType[] = [
   { label: 'Accueil', href: '/' },
   { label: 'Services', href: '/services' },
   { label: 'Formations', href: '/formations' },
+  { label: 'Académie', href: '/academie' },
   { label: 'Réalisations', href: '/memories' },
   { label: 'À propos', href: '/about' },
   { label: 'Contact', href: '/contact' },

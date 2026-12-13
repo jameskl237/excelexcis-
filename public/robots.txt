@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /academie-media/
 Allow: /
 
 Sitemap: https://excelcisgroup.com/sitemap.xml

@@ -1,0 +1,51 @@
+/* Boutons sur fond bleu marine */
+.btnWhite { background: #fff; color: var(--navy); }
+.btnWhite:hover { background: #e8edff; }
+.btnGhost { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+.btnGhost:hover { border-color: #fff; color: #fff; }
+
+/* Chiffres clés sous le bandeau */
+.facts { border-bottom: 1px solid var(--border); background: #fff; }
+.factsInner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+.fact { display: flex; align-items: baseline; gap: 14px; padding: 28px 24px; }
+.fact + .fact { border-left: 1px solid var(--border); }
+.fact strong { font-family: var(--heading); font-size: 40px; font-weight: 600; line-height: 1; color: var(--navy); }
+.fact span { font-size: 14.5px; color: var(--text); }
+
+/* Catalogue : grille jointive 2 × 2 */
+.courses { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+.course { display: flex; flex-direction: column; padding: 32px 30px 28px; background: #fff; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.courseOn { background: var(--navy); color: rgba(255, 255, 255, 0.8); }
+.courseOn h3 { color: #fff; }
+.courseTop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.courseNum { font-family: var(--heading); font-size: 30px; line-height: 1; color: var(--text-h); opacity: 0.25; }
+.courseOn .courseNum { color: #fff; opacity: 0.45; }
+.tag, .tagOn { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 10px; border: 1px solid var(--border-hover); color: var(--muted); }
+.tagOn { border-color: #a9bcff; color: #a9bcff; }
+.course h3 { font-size: 22px; margin: 0 0 10px; }
+.course p { font-size: 15.5px; line-height: 1.7; margin: 0 0 14px; }
+.courseMeta { font-size: 13.5px !important; font-weight: 600; color: var(--accent); flex: 1; }
+.courseOn .courseMeta { color: #a9bcff; }
+.courseCta { margin-top: 8px; font-weight: 600; font-size: 14.5px; color: var(--accent); text-decoration: none; }
+.courseOn .courseCta { color: #fff; }
+.courseCta:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Formats */
+.formats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); background: #fff; }
+.format { padding: 30px 28px; }
+.format + .format { border-left: 1px solid var(--border); }
+.formatNum { display: block; font-family: var(--heading); font-size: 30px; color: var(--accent); margin-bottom: 14px; }
+.format h3 { font-size: 19px; margin: 0 0 8px; }
+.format p { font-size: 15px; line-height: 1.7; margin: 0; }
+
+/* Bandeau pack entreprise */
+.band { background: var(--navy); color: rgba(255, 255, 255, 0.8); border-top: 4px solid #a9bcff; }
+.bandInner { max-width: 1160px; margin: 0 auto; padding: 56px 24px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.band h2 { color: #fff; font-size: 32px; margin: 0 0 10px; }
+.band p { max-width: 640px; margin: 0; line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .factsInner, .formats { grid-template-columns: 1fr; }
+  .fact + .fact, .format + .format { border-left: none; border-top: 1px solid var(--border); }
+  .courses { grid-template-columns: 1fr; }
+}

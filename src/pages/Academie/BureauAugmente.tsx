@@ -1,0 +1,214 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Seo } from '../../components/Seo'
+import { seoFor } from '../../data/seo'
+import { PageHeader } from '../../components/PageHeader/PageHeader'
+import { Section } from '../../components/Section/Section'
+import { Button } from '../../components/Button/Button'
+import { Faq } from '../../components/Faq/Faq'
+import { photos } from '../../data/photos'
+import { bureau, paiement, waLink } from '../../data/academie'
+import styles from './BureauAugmente.module.css'
+
+const WA_INSCRIPTION = 'Bonjour, je souhaite m’inscrire à la formation Le Bureau Augmenté.'
+
+/** Page de la formation « Le Bureau Augmenté » (Académie Excelcis Group). */
+export function BureauAugmente() {
+  const [hours, setHours] = useState(3)
+  const [days, setDays] = useState(22)
+  const [copied, setCopied] = useState('')
+  const gained = Math.round(hours * 0.5 * days)
+  const dayCount = Math.round(gained / 8)
+
+  const copy = (value: string) => {
+    const done = () => {
+      setCopied(value)
+      setTimeout(() => setCopied(''), 1600)
+    }
+    navigator.clipboard?.writeText(value).then(done, done) ?? done()
+  }
+
+  return (
+    <>
+      <Seo {...seoFor('/academie/le-bureau-augmente')} />
+      <PageHeader
+        crumb="Académie · Le Bureau Augmenté"
+        title="Votre journée de bureau, deux heures plus légère"
+        lead="Courriers, e-mails, comptes rendus, synthèses, Excel, PowerPoint : apprenez à confier le travail répétitif à l'intelligence artificielle, sans erreur et sans exposer vos dossiers."
+        photo={photos.csphPrompt}
+      >
+        <Button as="a" href="#formules" variant="primary" size="lg" className={styles.btnWhite}>Je commence pour 35 000 FCFA</Button>
+        <Button as="a" href="#simulateur" variant="outline" size="lg" className={styles.btnGhost}>Calculer mon temps gagné</Button>
+      </PageHeader>
+
+      <div className={styles.facts}>
+        <div className={styles.factsInner}>
+          {bureau.facts.map((f) => (
+            <div key={f.label} className={styles.fact}><strong>{f.value}</strong><span>{f.label}</span></div>
+          ))}
+        </div>
+      </div>
+
+      {/* Simulateur */}
+      <Section id="simulateur" eyebrow="Simulateur" title="Combien de temps allez-vous récupérer ?"
+        subtitle="Indiquez le temps que vous passez chaque jour à rédiger, répondre aux e-mails, résumer et mettre en forme.">
+        <div className={styles.sim}>
+          <div className={styles.simInputs}>
+            <label>
+              <span>Temps de rédaction et de mise en forme par jour : <b>{String(hours).replace('.', ',')} h</b></span>
+              <input type="range" min={0.5} max={6} step={0.5} value={hours} onChange={(e) => setHours(+e.target.value)} />
+            </label>
+            <label>
+              <span>Jours de travail par mois : <b>{days}</b></span>
+              <input type="range" min={10} max={26} step={1} value={days} onChange={(e) => setDays(+e.target.value)} />
+            </label>
+          </div>
+          <div className={styles.simResult} aria-live="polite">
+            <strong>{gained} h</strong>
+            <span>récupérées chaque mois, avec une estimation prudente de 50 % de temps gagné</span>
+            <em>soit environ {dayCount} {dayCount > 1 ? 'journées' : 'journée'} de travail par mois</em>
+            <a href="#formules" className={styles.simCta}>Je récupère mon temps →</a>
+          </div>
+        </div>
+      </Section>
+
+      {/* Avant / après */}
+      <Section eyebrow="Avant / après" title="La différence tient en une phrase bien posée"
+        subtitle="Tout le secret est dans la manière de demander. C'est exactement ce que la formation vous apprend, leçon après leçon." variant="alt">
+        <div className={styles.compare}>
+          <div className={styles.before}>
+            <p className={styles.compareLabel}>Avant la formation</p>
+            <blockquote>« {bureau.before.prompt} »</blockquote>
+            <ul>{bureau.before.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          </div>
+          <div className={styles.after}>
+            <p className={styles.compareLabel}>Après la formation</p>
+            <blockquote>« {bureau.after.prompt} »</blockquote>
+            <ul>{bureau.after.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          </div>
+        </div>
+      </Section>
+
+      {/* Programme */}
+      <Section id="programme" eyebrow="Le programme" title="15 leçons, de la première demande au gain mesuré"
+        subtitle="L'accès individuel comprend 10 leçons. Le pack entreprise couvre les 15 leçons, dont 5 réservées aux entreprises. Chaque leçon part d'une situation réelle dans une administration ou une entreprise camerounaise, avec une demande prête à copier et un exercice sur vos propres dossiers.">
+        <div className={styles.program}>
+          {bureau.steps.map((s, i) => (
+            <div key={s.title} className={styles.step}>
+              <p className={styles.stepLabel}>Étape {i + 1}</p>
+              <h3>{s.title}</h3>
+              <ol>
+                {s.lessons.map(([n, t, tag]) => (
+                  <li key={n}><span className={styles.lessonNum}>{n}</span>{t}{tag && <em className={styles.lessonTag}>{tag}</em>}</li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+        <ul className={styles.bonus}>{bureau.bonus.map((b) => <li key={b}>{b}</li>)}</ul>
+      </Section>
+
+      {/* Pour qui */}
+      <Section eyebrow="Pour qui" title="Pensée pour ceux qui font tourner les bureaux" variant="alt">
+        <div className={styles.audiences}>
+          {bureau.audiences.map((a) => (
+            <div key={a.title} className={styles.audience}><h3>{a.title}</h3><p>{a.text}</p></div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Vidéo : leçon 1 offerte */}
+      <Section id="video" eyebrow="Leçon 1 offerte" title="Les cours aussi en vidéo"
+        subtitle="Pour ceux qui apprennent mieux en regardant : chaque leçon expliquée en vidéo, avec démonstration à l'écran.">
+        <div className={styles.video}>
+          <video controls preload="none" playsInline poster={bureau.freePoster} src={bureau.freeVideo} className={styles.player}>
+            Votre navigateur ne lit pas cette vidéo.
+          </video>
+          <div>
+            <ul className={styles.check}>{bureau.videoPoints.map((p) => <li key={p}>{p}</li>)}</ul>
+            <Button as="a" href="#formules" variant="primary" size="lg">Je choisis la formule vidéo</Button>
+          </div>
+        </div>
+      </Section>
+
+      {/* Formules */}
+      <Section id="formules" eyebrow="Formules" title="Choisissez votre formule"
+        subtitle="En document, en vidéo, pour votre service ou pour toute votre entreprise." variant="alt">
+        <div className={styles.plans}>
+          {bureau.formules.map((f) => (
+            <article key={f.name} className={`${styles.plan} ${f.main ? styles.planMain : ''}`}>
+              <p className={styles.planFlag}>{f.flag}</p>
+              <h3>{f.name}</h3>
+              <p className={styles.planPrice}><strong>{f.price}</strong> {f.unit}</p>
+              <ul>{f.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              {f.note && <p className={styles.planNote}>{f.note}</p>}
+              <Button as="a" href={waLink(f.wa)} target="_blank" rel="noopener noreferrer" variant={f.main ? 'primary' : 'outline'} size="md" className={styles.planCta}>
+                {f.cta}
+              </Button>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* Inscription */}
+      <Section id="inscription" eyebrow="Inscription" title="Inscrit en 3 étapes, depuis votre téléphone">
+        <ol className={styles.signup}>
+          <li>
+            <span className={styles.signupNum}>1</span>
+            <h3>Payez par Mobile Money</h3>
+            <p>Envoyez le montant de votre formule sur l'un de ces numéros :</p>
+            {[paiement.orange, paiement.mtn].map((m) => (
+              <div key={m.label} className={styles.momo}>
+                <span>{m.label}</span><b>{m.number}</b>
+                <button type="button" onClick={() => copy(m.raw)}>{copied === m.raw ? 'Copié ✓' : 'Copier'}</button>
+              </div>
+            ))}
+          </li>
+          <li>
+            <span className={styles.signupNum}>2</span>
+            <h3>Envoyez la capture</h3>
+            <p>Transmettez la capture de la transaction par WhatsApp au {paiement.whatsapp}, avec votre nom et la formule choisie.</p>
+            <Button as="a" href={waLink(WA_INSCRIPTION)} target="_blank" rel="noopener noreferrer" variant="outline" size="md">Ouvrir WhatsApp</Button>
+          </li>
+          <li>
+            <span className={styles.signupNum}>3</span>
+            <h3>Recevez votre formation</h3>
+            <p>Vous recevez la formation complète en Word et PDF par WhatsApp ou par e-mail, et vous commencez aussitôt.</p>
+          </li>
+        </ol>
+      </Section>
+
+      {/* Qui vous forme */}
+      <Section eyebrow="Qui vous forme" title="Un cabinet de terrain, pas une plateforme anonyme" variant="alt">
+        <div className={styles.who}>
+          <figure>
+            <img src={photos.csphAteliers.src} alt="Atelier pratique sur les outils d'IA lors du séminaire de la CSPH à Kribi" loading="lazy" />
+            <figcaption>Atelier « Optimisation des performances avec les outils de l'IA », CSPH, Kribi, avril 2026</figcaption>
+          </figure>
+          <div>
+            <p>Excelcis Group accompagne institutions, ministères, sociétés et entreprises d'État dans la gouvernance documentaire, l'archivage, la dématérialisation et l'usage des outils d'IA.</p>
+            <p>Plus de 120 professionnels formés en 2026. Cette formation reprend l'atelier « Optimisation des performances avec les outils de l'IA », le plus demandé du cabinet en 2026, adapté pour être suivi en ligne, à votre rythme.</p>
+            <Link to="/memories/seminaire-de-formation-sur-optimisation-de-la-performance-organisationnelle-avec-les-outils-de-l-ia-avec-la-csph" className={styles.whoLink}>Voir le compte rendu de l'atelier →</Link>
+          </div>
+        </div>
+      </Section>
+
+      {/* Questions */}
+      <Section eyebrow="Questions fréquentes" title="Vous vous demandez peut-être">
+        <Faq items={bureau.faq} />
+      </Section>
+
+      <section className={styles.final}>
+        <div className={styles.finalInner}>
+          <div>
+            <h2>Demain matin, travaillez autrement.</h2>
+            <p>35 000 FCFA, 10 leçons, et une méthode que vous appliquerez dès la première journée.</p>
+          </div>
+          <Button as="a" href={waLink(bureau.formules[0].wa)} target="_blank" rel="noopener noreferrer" variant="primary" size="lg" className={styles.btnWhite}>
+            Je m'inscris par WhatsApp
+          </Button>
+        </div>
+      </section>
+    </>
+  )
+}

@@ -39,7 +39,7 @@ const fillVars = { '--r6': fill(6), '--r4': fill(4), '--r3': fill(3), '--r2': fi
 
 const stats = [
   { value: '16 ans', label: "d'expérience en archivage pour notre archiviste principale" },
-  { value: '100+', label: 'professionnels formés' },
+  { value: '120+', label: 'professionnels formés en 2026' },
   { value: '6', label: "pôles d'expertise" },
 ]
 

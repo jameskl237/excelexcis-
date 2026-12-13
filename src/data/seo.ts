@@ -37,6 +37,20 @@ export const pagesSeo: PageSeo[] = [
     image: '/og/formation.jpg?v=2',
   },
   {
+    path: '/academie',
+    title: 'Académie Excelcis Group — formations en ligne et en présentiel',
+    description:
+      "Formations pratiques aux métiers du bureau moderne, en document, en vidéo et en présentiel : IA au bureau, secrétariat, zéro papier, cybersécurité. Yaoundé, Douala, Kribi.",
+    image: '/og/academie.jpg?v=1',
+  },
+  {
+    path: '/academie/le-bureau-augmente',
+    title: 'Le Bureau Augmenté — formation IA au bureau | Excelcis Group',
+    description:
+      "Courriers, e-mails, comptes rendus, Excel, PowerPoint : gagnez deux heures par jour grâce à l'IA. 10 leçons en document ou vidéo dès 35 000 FCFA, leçon 1 offerte.",
+    image: '/og/bureau-augmente.jpg?v=1',
+  },
+  {
     path: '/memories',
     title: 'Nos réalisations — Excelcis Group',
     description: 'Formations et projets menés auprès d’institutions publiques et d’entreprises, en images.',

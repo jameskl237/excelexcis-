@@ -12,6 +12,7 @@ import csphGroupe from "../memories/Séminaire de formation sur optimisation de 
 import csphDemoIa from "../memories/Séminaire de formation sur optimisation de la performance organisationnelle avec les outils de l'IA avec la CSPH/02-seance-demonstration-ia.jpg"
 import csphAteliers from "../memories/Séminaire de formation sur optimisation de la performance organisationnelle avec les outils de l'IA avec la CSPH/03-ateliers-pratiques.jpg"
 import csphSalle from "../memories/Séminaire de formation sur optimisation de la performance organisationnelle avec les outils de l'IA avec la CSPH/WhatsApp Image 2026-08-13 at 10.05.05 AM.jpeg"
+import csphPrompt from "../memories/Séminaire de formation sur optimisation de la performance organisationnelle avec les outils de l'IA avec la CSPH/15-module-art-du-prompt.jpg"
 import archifCover from '../assets/images/archif-cover.jpg'
 
 export interface Photo {
@@ -33,6 +34,7 @@ export const photos = {
   csphDemoIa: { src: csphDemoIa },
   csphAteliers: { src: csphAteliers },
   csphSalle: { src: csphSalle },
+  csphPrompt: { src: csphPrompt, position: 'center 35%' },
   archif: { src: archifCover },
 } satisfies Record<string, Photo>
 

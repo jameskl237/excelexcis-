@@ -85,7 +85,7 @@ export function Formations() {
           </div>
           <div className={styles.statDiv} />
           <div className={styles.stat}>
-            <span className={styles.statNum}>100+</span>
+            <span className={styles.statNum}>120+</span>
             <span className={styles.statLabel}>Participants formés</span>
           </div>
           <div className={styles.statDiv} />
@@ -94,6 +94,13 @@ export function Formations() {
             <span className={styles.statLabel}>Programmes adaptés</span>
           </div>
         </div>
+
+        <Link to="/academie" className={styles.academie} data-reveal>
+          <span className={styles.academieTag}>Nouveau · Académie Excelcis Group</span>
+          <strong>Le Bureau Augmenté : l'IA au service de votre journée de bureau</strong>
+          <span>Formation en ligne (document ou vidéo) et en présentiel, leçon 1 offerte. Dès 35 000 FCFA.</span>
+          <span className={styles.academieGo}>Découvrir l'Académie →</span>
+        </Link>
 
         <h2 className={styles.sectionTitle} data-reveal>Formations réalisées</h2>
         <div className={styles.pastGrid}>

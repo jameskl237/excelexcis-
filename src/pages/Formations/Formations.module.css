@@ -189,3 +189,10 @@
     display: none;
   }
 }
+
+/* Encart vers l'Académie */
+.academie { display: grid; gap: 6px; margin-bottom: 64px; padding: 28px 32px; background: var(--navy); color: rgba(255, 255, 255, 0.8); text-decoration: none; border-left: 4px solid #a9bcff; transition: background 0.2s; }
+.academie:hover { background: var(--navy-2); }
+.academie strong { font-family: var(--heading); font-size: 24px; font-weight: 600; color: #fff; }
+.academieTag { font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #a9bcff; }
+.academieGo { margin-top: 6px; font-weight: 600; color: #fff; }
