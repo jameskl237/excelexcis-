@@ -81,8 +81,45 @@ export const packEntreprise = {
 export const bureau = {
   title: 'Le Bureau Augmenté',
   price: 35000,
-  freeVideo: '/academie-media/lecon01.mp4',
-  freePoster: '/academie-media/lecon01.jpg?v=2',
+  // Leçon 1 offerte, lisible sur la page (extrait de l'édition individuelle)
+  lesson1: {
+    title: 'Comprendre l’IA sans jargon',
+    objectives: [
+      'Expliquer simplement ce qu’est un assistant d’IA',
+      'Connaître les principaux outils disponibles',
+      'Savoir ce que l’IA fait bien et ce qu’elle fait mal',
+    ],
+    intro: [
+      'Un assistant d’intelligence artificielle est un programme avec lequel vous échangez par écrit ou à la voix, comme avec un collègue très rapide. Vous lui expliquez ce que vous voulez, il vous propose un texte, un tableau, un résumé, une traduction ou une idée. Vous relisez, vous corrigez, vous validez.',
+      'L’assistant ne « sait » pas les choses comme une personne : il produit la réponse la plus probable à partir de très grandes quantités de textes qu’il a appris. C’est pour cela qu’il est excellent pour rédiger et reformuler, et qu’il peut parfois se tromper avec assurance.',
+    ],
+    tools: [
+      'ChatGPT, Claude, Gemini et Microsoft Copilot : des assistants utilisables sur ordinateur et sur téléphone, avec une version gratuite.',
+      'Les fonctions d’IA intégrées aux logiciels de bureau (Microsoft 365, Google Workspace), selon l’abonnement.',
+      'Les outils spécialisés : transcription audio, création de visuels, traduction.',
+    ],
+    good: [
+      'Rédiger un premier jet de courrier, de note ou de compte rendu',
+      'Reformuler un texte dans un ton plus formel, plus simple ou plus court',
+      'Résumer un long document et en extraire les points clés',
+      'Traduire et corriger l’orthographe et la grammaire',
+      'Proposer un plan, une liste d’idées, une structure de présentation',
+      'Expliquer une formule Excel ou une notion que vous ne maîtrisez pas',
+    ],
+    bad: [
+      'Donner des chiffres, des dates, des références de textes de loi sans erreur : tout doit être vérifié',
+      'Connaître les réalités internes de votre structure : vous devez lui donner le contexte',
+      'Prendre des décisions à votre place : c’est vous qui signez, donc vous qui êtes responsable',
+    ],
+    prompt: 'Présente-toi en cinq lignes, puis explique concrètement ce que tu peux faire pour une secrétaire de direction dans une société camerounaise : courriers, e-mails, comptes rendus, tableaux. Donne trois exemples de demandes que je peux te faire dès aujourd’hui.',
+    situation: 'Mme Ngono, secrétaire de direction dans une société d’État à Yaoundé, passe chaque jour près de deux heures sur des courriers de relance et des comptes rendus. Elle ouvre un assistant d’IA sur son téléphone, dicte les points de la réunion du matin et demande un compte rendu structuré. En dix minutes, elle obtient un texte qu’elle corrige et envoie. Elle décide de noter chaque jour le temps gagné.',
+    exercise: [
+      'Créez un compte gratuit sur un assistant d’IA de votre choix.',
+      'Demandez-lui de se présenter et d’expliquer en cinq lignes ce qu’il peut faire pour une secrétaire ou un assistant.',
+      'Listez trois tâches de votre semaine qui vous prennent le plus de temps.',
+    ],
+    remember: ['L’IA est un assistant, pas un décideur.', 'Elle excelle en rédaction, reformulation, résumé et traduction.', 'Tout chiffre, date ou référence qu’elle donne se vérifie.'],
+  },
   facts: [
     { value: '120+', label: 'professionnels formés en 2026' },
     { value: '10', label: 'leçons en accès individuel' },
@@ -110,12 +147,6 @@ export const bureau = {
     { title: 'Secrétaires et assistants', text: 'Courrier, agenda, comptes rendus, classement : les tâches du quotidien, en deux fois moins de temps.' },
     { title: 'Cadres et chefs de service', text: 'Synthèses pour la hiérarchie, présentations, notes : des documents clairs, prêts plus tôt.' },
     { title: 'Comptables, RH, chargés d’études', text: 'Tableaux, rapports, e-mails et traduction, avec une méthode de vérification fiable.' },
-  ],
-  videoPoints: [
-    'Une vidéo courte de 3 à 4 minutes par leçon',
-    'Démonstrations animées, étape par étape',
-    'Accessible sur téléphone et ordinateur, à revoir autant de fois que nécessaire',
-    'Le support Word et PDF inclus pour garder l’essentiel sous la main',
   ],
   formules: [
     {

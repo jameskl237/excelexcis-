@@ -140,18 +140,65 @@ export function BureauAugmente() {
         </div>
       </section>
 
-      {/* Vidéo : leçon 1 offerte */}
-      <Section id="video" eyebrow="Leçon 1 offerte" title="Les cours aussi en vidéo"
-        subtitle="Pour ceux qui apprennent mieux en regardant : chaque leçon expliquée en vidéo courte, avec démonstrations animées.">
-        <div className={styles.video}>
-          <video controls preload="none" playsInline poster={bureau.freePoster} src={bureau.freeVideo} className={styles.player}>
-            Votre navigateur ne lit pas cette vidéo.
-          </video>
-          <div>
-            <ul className={styles.check}>{bureau.videoPoints.map((p) => <li key={p}>{p}</li>)}</ul>
-            <Button as="a" href="#formules" variant="primary" size="lg">Je choisis la formule vidéo</Button>
+      {/* Leçon 1 offerte, à lire sur la page */}
+      <Section id="lecon-1" eyebrow="Leçon 1 offerte" title="Lisez la première leçon, ici et maintenant"
+        subtitle="Voici la leçon 1 telle qu'elle figure dans le support de formation : jugez par vous-même la méthode et le niveau de détail.">
+        <article className={styles.lesson}>
+          <header className={styles.lessonHead}>
+            <span>Leçon 1 / 10</span>
+            <h3>{bureau.lesson1.title}</h3>
+          </header>
+          <div className={styles.lessonBody}>
+            <div className={styles.lessonMain}>
+              <h4>Objectifs de la leçon</h4>
+              <ul className={styles.lessonList}>{bureau.lesson1.objectives.map((o) => <li key={o}>{o}</li>)}</ul>
+
+              <h4>Ce qu'est un assistant d'IA</h4>
+              {bureau.lesson1.intro.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+
+              <h4>Les principaux outils</h4>
+              <ul className={styles.lessonList}>{bureau.lesson1.tools.map((t) => <li key={t}>{t}</li>)}</ul>
+
+              <div className={styles.lessonCols}>
+                <div>
+                  <h4 className={styles.goodTitle}>Ce que l'IA fait bien</h4>
+                  <ul className={styles.goodList}>{bureau.lesson1.good.map((g) => <li key={g}>{g}</li>)}</ul>
+                </div>
+                <div>
+                  <h4 className={styles.badTitle}>Ce que l'IA fait mal</h4>
+                  <ul className={styles.badList}>{bureau.lesson1.bad.map((b) => <li key={b}>{b}</li>)}</ul>
+                </div>
+              </div>
+            </div>
+
+            <aside className={styles.lessonSide}>
+              <div className={styles.lessonCase}>
+                <p className={styles.lessonLabel}>Situation de travail</p>
+                <h4>La première semaine de Mme Ngono</h4>
+                <p>{bureau.lesson1.situation}</p>
+              </div>
+              <div className={styles.lessonPrompt}>
+                <p className={styles.lessonLabel}>Demande prête à copier</p>
+                <blockquote>{bureau.lesson1.prompt}</blockquote>
+                <button type="button" onClick={() => copy(bureau.lesson1.prompt)}>
+                  {copied === bureau.lesson1.prompt ? 'Demande copiée ✓' : 'Copier la demande'}
+                </button>
+              </div>
+              <div className={styles.lessonBox}>
+                <p className={styles.lessonLabel}>Exercice pratique</p>
+                <ol>{bureau.lesson1.exercise.map((e) => <li key={e}>{e}</li>)}</ol>
+              </div>
+              <div className={styles.lessonBox}>
+                <p className={styles.lessonLabel}>À retenir</p>
+                <ul className={styles.lessonList}>{bureau.lesson1.remember.map((r) => <li key={r}>{r}</li>)}</ul>
+              </div>
+            </aside>
           </div>
-        </div>
+          <footer className={styles.lessonFoot}>
+            <span>La suite : bien formuler sa demande, rédiger courriers et comptes rendus, répondre aux e-mails, Excel, PowerPoint… 9 leçons, un test final et 5 modèles.</span>
+            <Button as="a" href="#formules" variant="primary" size="md">Recevoir les 10 leçons</Button>
+          </footer>
+        </article>
       </Section>
 
       {/* Formules */}
