@@ -4,9 +4,9 @@ export const company = {
   name: 'Excelcis Group',
   email: 'onlineexcelcisgroup@gmail.com',
   phones: [
+    { label: '+237 6 93 42 79 13', tel: '+237693427913' }, // numéro principal (aussi WhatsApp)
     { label: '+237 6 74 72 71 00', tel: '+237674727100' },
     { label: '+237 6 20 28 79 35', tel: '+237620287935' },
-    { label: '+237 6 93 42 79 13', tel: '+237693427913' },
   ],
   // Numéro WhatsApp (format international sans « + ») : numéro commercial de l'offre de services
   whatsapp: '237693427913',
