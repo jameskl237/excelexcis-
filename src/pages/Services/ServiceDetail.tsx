@@ -67,10 +67,10 @@ export function ServiceDetail() {
           <p className={`${styles.short} rv rv-d1`}>{service.short}</p>
           <p className={`${styles.intro} rv rv-d1`}>{service.intro}</p>
           <div className={`${styles.actions} rv rv-d2`}>
-            <Button as="link" to={`/contact?service=${service.slug}`} variant="primary" size="lg">
+            <Button as="link" to={`/contact?service=${service.slug}#formulaire`} variant="primary" size="lg">
               Demander un devis
             </Button>
-            <Button as="link" to="/contact?service=diagnostic" variant="outline" size="lg">
+            <Button as="link" to="/contact?service=diagnostic#formulaire" variant="outline" size="lg">
               Demander un diagnostic
             </Button>
           </div>

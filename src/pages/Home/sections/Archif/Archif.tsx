@@ -1,5 +1,5 @@
 import { Button } from '../../../../components/Button/Button'
-import archifCover from '../../../../assets/images/archif-cover.jpg'
+import archifHome from '../../../../assets/images/archif-accueil.jpg'
 import styles from './Archif.module.css'
 
 const features = [
@@ -61,8 +61,8 @@ export function Archif() {
             rel="noopener noreferrer"
             className={styles.imageLink}
           >
-            <img src={archifCover} alt="ARCHIF — solution d'archivage électronique" className={styles.image} loading="lazy" />
-            <span className={styles.domain}>archivefacile.com</span>
+            <span className={styles.browserBar} aria-hidden="true"><i /><i /><i /><b>archivefacile.com</b></span>
+            <img src={archifHome} alt="Page d'accueil du site d'ARCHIF, archivefacile.com" className={styles.image} loading="lazy" width={1280} height={720} />
           </a>
         </div>
       </div>

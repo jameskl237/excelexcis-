@@ -1,4 +1,9 @@
 // Solutions développées ou proposées par Excelcis Group.
+import archifLogo from '../assets/products/archif.svg'
+import maketuLogo from '../assets/products/maketushop.png'
+import procuraLogo from '../assets/products/procura.png'
+import mirhostyLogo from '../assets/products/mirhosty.svg'
+import presseLogo from '../assets/products/revue-de-presse.svg'
 
 export interface Product {
   slug: string
@@ -9,6 +14,10 @@ export interface Product {
   url?: string // site public ; sinon démonstration sur demande
   domain?: string
   icon: 'archive' | 'shop' | 'chart' | 'newspaper' | 'car' | 'cloud' | 'cat'
+  /** Logo officiel du logiciel (sinon : icône générique) */
+  logo?: string
+  /** Couleur de marque : filet supérieur de la carte */
+  color: string
 }
 
 export const products: Product[] = [
@@ -22,6 +31,8 @@ export const products: Product[] = [
     url: 'https://archivefacile.com',
     domain: 'archivefacile.com',
     icon: 'archive',
+    logo: archifLogo,
+    color: '#2563eb',
   },
   {
     slug: 'maketushop',
@@ -33,6 +44,8 @@ export const products: Product[] = [
     url: 'https://maketushop.com',
     domain: 'maketushop.com',
     icon: 'shop',
+    logo: maketuLogo,
+    color: '#ff3590',
   },
   {
     slug: 'procura',
@@ -44,6 +57,8 @@ export const products: Product[] = [
     url: 'https://procura.mirlab.cloud',
     domain: 'procura.mirlab.cloud',
     icon: 'chart',
+    logo: procuraLogo,
+    color: '#1b69b0',
   },
   {
     slug: 'mirhosty',
@@ -54,7 +69,9 @@ export const products: Product[] = [
     features: ['Sites et applications', 'SSL et sauvegardes', 'Dès 2 000 FCFA / mois'],
     url: 'https://mirhosty.com',
     domain: 'mirhosty.com',
-    icon: 'cat', // logo MIRHOSTY : tête de chat
+    icon: 'cat',
+    logo: mirhostyLogo,
+    color: '#d4a84b',
   },
   {
     slug: 'revue-de-presse',
@@ -64,6 +81,8 @@ export const products: Product[] = [
       "Collecte, classement et diffusion des articles qui concernent votre organisation, pour que l'information utile arrive aux bonnes personnes.",
     features: ['Veille thématique', 'Revue quotidienne', 'Diffusion ciblée'],
     icon: 'newspaper',
+    logo: presseLogo,
+    color: '#4f46e5',
   },
   {
     slug: 'parc-automobile',
@@ -73,6 +92,7 @@ export const products: Product[] = [
       "Suivi des véhicules, des affectations, de l'entretien et des dépenses de votre parc automobile.",
     features: ['Véhicules et affectations', 'Entretien et échéances', 'Suivi des coûts'],
     icon: 'car',
+    color: '#0b1f3f',
   },
 ]
 

@@ -18,7 +18,7 @@ export function Contact() {
         lead="Diagnostic, réalisation, accompagnement ou formation : décrivez votre besoin, nous revenons vers vous avec une proposition claire."
       />
       <Section>
-        <div className={styles.columns}>
+        <div id="formulaire" className={styles.columns}>
           <div className={styles.form} data-reveal>
             <ProjectForm />
           </div>

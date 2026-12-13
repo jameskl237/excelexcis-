@@ -18,13 +18,13 @@
   border: 1px solid var(--border);
   color: inherit;
   text-decoration: none;
-  border-top: 3px solid var(--navy);
+  border-top: 4px solid var(--brand, var(--navy));
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
   border-color: var(--border-hover);
-  border-top-color: var(--accent);
+  border-top-color: var(--brand, var(--accent));
   box-shadow: 0 6px 20px rgba(11, 22, 48, 0.06);
 }
 
@@ -44,6 +44,14 @@
   justify-content: center;
   border: 1px solid var(--border);
   color: var(--accent);
+}
+
+.logo {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  display: block;
 }
 
 .icon svg {

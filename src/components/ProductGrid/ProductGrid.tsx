@@ -4,10 +4,16 @@ import { PoleIcon } from '../PoleIcon'
 import styles from './ProductGrid.module.css'
 
 function ProductCard({ p }: { p: Product }) {
+  // Filet supérieur aux couleurs du logiciel
+  const brand = { '--brand': p.color } as React.CSSProperties
   const inner = (
     <>
       <div className={styles.head}>
-        <span className={styles.icon}><PoleIcon name={p.icon} /></span>
+        {p.logo ? (
+          <img className={styles.logo} src={p.logo} alt={`Logo ${p.name}`} width={46} height={46} loading="lazy" />
+        ) : (
+          <span className={styles.icon}><PoleIcon name={p.icon} /></span>
+        )}
         <div>
           <h3 className={styles.name}>{p.name}</h3>
           <p className={styles.tagline}>{p.tagline}</p>
@@ -30,9 +36,9 @@ function ProductCard({ p }: { p: Product }) {
     </>
   )
   return p.url ? (
-    <a className={styles.card} href={p.url} target="_blank" rel="noopener noreferrer">{inner}</a>
+    <a className={styles.card} style={brand} href={p.url} target="_blank" rel="noopener noreferrer">{inner}</a>
   ) : (
-    <Link className={styles.card} to={`/contact?service=${p.slug}`}>{inner}</Link>
+    <Link className={styles.card} style={brand} to={`/contact?service=${p.slug}#formulaire`}>{inner}</Link>
   )
 }
 

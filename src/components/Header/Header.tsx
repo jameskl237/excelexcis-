@@ -82,7 +82,7 @@ export function Header() {
               {link.label}
             </NavLink>
           ))}
-          <Link to="/contact?service=diagnostic" className={styles.cta} onClick={() => setOpen(false)}>
+          <Link to="/contact?service=diagnostic#formulaire" className={styles.cta} onClick={() => setOpen(false)}>
             Demander un diagnostic
           </Link>
         </nav>

@@ -31,7 +31,7 @@ export function CtaBand({
           <p className={styles.text}>{text}</p>
         </div>
         <div className={styles.actions}>
-          <Button as="link" to={service ? `/contact?service=${service}` : '/contact'} variant="primary" size="lg">
+          <Button as="link" to={service ? `/contact?service=${service}#formulaire` : '/contact#formulaire'} variant="primary" size="lg">
             Demander un devis
           </Button>
           <Button as="a" href={`tel:${company.phones[0].tel}`} variant="outline" size="lg">

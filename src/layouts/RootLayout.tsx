@@ -24,22 +24,27 @@ export function RootLayout() {
     return () => { l.destroy() }
   }, [])
 
-  // Changement de page : retour en haut, ou défilement jusqu'à l'ancre (#solutions…)
-  const { pathname, hash } = useLocation()
+  // Chaque clic sur un lien (même vers la page déjà ouverte) : retour en haut,
+  // ou défilement jusqu'à l'ancre (#formulaire, #solutions…), qui clignote brièvement.
+  const { pathname, hash, key } = useLocation()
   useEffect(() => {
     if (hash) {
       const id = window.setTimeout(() => {
         const el = document.getElementById(decodeURIComponent(hash.slice(1)))
         if (el) {
-          if (lenis) lenis.scrollTo(el, { offset: -72 })
+          if (lenis) lenis.scrollTo(el, { offset: -96 })
           else el.scrollIntoView({ behavior: 'smooth' })
+          el.classList.remove('target-flash')
+          void el.offsetWidth // relance l'animation
+          el.classList.add('target-flash')
+          window.setTimeout(() => el.classList.remove('target-flash'), 1800)
         }
       }, 80)
       return () => window.clearTimeout(id)
     }
     if (lenis) lenis.scrollTo(0, { immediate: true })
     window.scrollTo(0, 0)
-  }, [pathname, hash, lenis])
+  }, [pathname, hash, key, lenis])
 
   const scrollTop = useCallback(() => {
     if (lenis) lenis.scrollTo(0)

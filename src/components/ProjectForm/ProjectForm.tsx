@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Button } from '../Button/Button'
 import { services } from '../../data/services'
@@ -37,6 +37,15 @@ export function ProjectForm({ defaultService }: { defaultService?: string }) {
     service: options.some((o) => o.value === initial) ? initial : 'diagnostic',
     message: '',
   })
+
+  // Clic sur « Demander un diagnostic » alors que le formulaire est déjà ouvert : on met à jour le besoin
+  const serviceParam = params.get('service')
+  useEffect(() => {
+    if (serviceParam && options.some((o) => o.value === serviceParam)) {
+      setForm((f) => ({ ...f, service: serviceParam }))
+      setSubmitted(false)
+    }
+  }, [serviceParam])
 
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }))

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Section } from '../../../../components/Section/Section'
 import { Card } from '../../../../components/Card/Card'
 import { formations } from '../../../../data/memories'
-import archifCover from '../../../../assets/images/archif-cover.jpg'
+import archifCover from '../../../../assets/images/archif-accueil.jpg'
 import styles from './Portfolio.module.css'
 
 const visibleFormations = formations.filter((f) => f.clickable).slice(0, 4)
