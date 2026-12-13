@@ -8,7 +8,7 @@ export interface Product {
   features: string[]
   url?: string // site public ; sinon démonstration sur demande
   domain?: string
-  icon: 'archive' | 'shop' | 'chart' | 'newspaper' | 'car'
+  icon: 'archive' | 'shop' | 'chart' | 'newspaper' | 'car' | 'cloud'
 }
 
 export const products: Product[] = [
@@ -44,6 +44,17 @@ export const products: Product[] = [
     url: 'https://procura.mirlab.cloud',
     domain: 'procura.mirlab.cloud',
     icon: 'chart',
+  },
+  {
+    slug: 'mirhosty',
+    name: 'MIRHOSTY',
+    tagline: 'Hébergement web',
+    description:
+      "Le service d'hébergement d'Excelcis Group : vos sites et applications sur nos serveurs, avec certificat SSL, sauvegardes et supervision, en formules simples.",
+    features: ['Sites et applications', 'SSL et sauvegardes', 'Dès 2 000 FCFA / mois'],
+    url: 'https://mirhosty.com',
+    domain: 'mirhosty.com',
+    icon: 'cloud',
   },
   {
     slug: 'revue-de-presse',

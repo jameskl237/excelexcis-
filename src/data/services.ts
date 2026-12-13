@@ -152,13 +152,14 @@ export const services: ServicePole[] = [
           'Paramétrage, tests, reprise des données et accompagnement au démarrage.',
           'Documentation, formation des utilisateurs et transfert aux administrateurs.',
           'Maintenance corrective et évolutive, assistance et suivi selon les engagements définis.',
+          'Hébergement des sites et applications avec MIRHOSTY, notre service d’hébergement : SSL, sauvegardes et supervision.',
         ],
       },
     ],
     outcomeTitle: 'Des solutions à découvrir',
     outcome:
-      'Procura pour la gestion d’entreprise, MaketuShop pour la vente en ligne, Revue de presse et Parc automobile : présentation des fonctionnalités et démonstration selon votre besoin.',
-    products: ['procura', 'maketushop', 'revue-de-presse', 'parc-automobile'],
+      'Procura pour la gestion d’entreprise, MaketuShop pour la vente en ligne, Revue de presse et Parc automobile : présentation des fonctionnalités et démonstration selon votre besoin. MIRHOSTY héberge vos sites et applications.',
+    products: ['procura', 'maketushop', 'mirhosty', 'revue-de-presse', 'parc-automobile'],
   },
   {
     slug: 'archives-gestion-documentaire',

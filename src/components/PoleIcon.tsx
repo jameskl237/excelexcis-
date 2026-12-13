@@ -1,5 +1,5 @@
 import type { IconComponent } from './Icons'
-import { Brain, Search, Code, Archive, Megaphone, GraduationCap, ShoppingBag, BarChart, Newspaper, Car } from './Icons'
+import { Brain, Search, Code, Archive, Megaphone, GraduationCap, ShoppingBag, BarChart, Newspaper, Car, Cloud } from './Icons'
 
 const icons: Record<string, IconComponent> = {
   brain: Brain,
@@ -12,6 +12,7 @@ const icons: Record<string, IconComponent> = {
   chart: BarChart,
   newspaper: Newspaper,
   car: Car,
+  cloud: Cloud,
 }
 
 /** Icône d'un pôle de service ou d'une solution, à partir de son nom. */
