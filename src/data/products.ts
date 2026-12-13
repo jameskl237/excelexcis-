@@ -8,7 +8,7 @@ export interface Product {
   features: string[]
   url?: string // site public ; sinon démonstration sur demande
   domain?: string
-  icon: 'archive' | 'shop' | 'chart' | 'newspaper' | 'car' | 'cloud'
+  icon: 'archive' | 'shop' | 'chart' | 'newspaper' | 'car' | 'cloud' | 'cat'
 }
 
 export const products: Product[] = [
@@ -54,7 +54,7 @@ export const products: Product[] = [
     features: ['Sites et applications', 'SSL et sauvegardes', 'Dès 2 000 FCFA / mois'],
     url: 'https://mirhosty.com',
     domain: 'mirhosty.com',
-    icon: 'cloud',
+    icon: 'cat', // logo MIRHOSTY : tête de chat
   },
   {
     slug: 'revue-de-presse',

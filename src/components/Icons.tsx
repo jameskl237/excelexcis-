@@ -39,5 +39,6 @@ export const ShoppingBag = icon(<><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 
 export const Newspaper = icon(<><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" /><line x1="10" y1="6" x2="18" y2="6" /><line x1="10" y1="10" x2="18" y2="10" /><line x1="10" y1="14" x2="14" y2="14" /></>)
 export const Car = icon(<><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0" /><path d="M3 17V11l2-5h14l2 5v6" /><line x1="3" y1="11" x2="21" y2="11" /></>)
 export const Cloud = icon(<><path d="M17.5 19H8a6 6 0 1 1 5.66-8H15a4 4 0 0 1 2.5 7.13" /><path d="M12 13v6M9 16h6" /></>)
+export const CatHead = icon(<><path d="M3 21V3l5 4h8l5-4v18z" /><path d="M7.5 17.5V10l4.5 4.5 4.5-4.5v7.5M12 14.5v3" /></>)
 export const ArrowRight = icon(<><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></>)
 export const Check = icon(<polyline points="20 6 9 17 4 12" />)
