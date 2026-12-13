@@ -104,3 +104,38 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Champ piège pour les robots : invisible pour les visiteurs */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.error {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-left: 3px solid #b42318;
+  background: #fef3f2;
+  color: #7a271a;
+  font-size: 14.5px;
+}
+
+.error a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}

@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Button } from '../Button/Button'
 import { services } from '../../data/services'
 import { products } from '../../data/products'
 import { company } from '../../data/company'
+import { Captcha } from '../Captcha/Captcha'
+import { sendContact, sendErrorMessages } from '../../lib/contactApi'
+import type { SendError } from '../../lib/contactApi'
 import styles from '../OrderForm/OrderForm.module.css'
 
 // Choix proposés : un diagnostic, chaque pôle, chaque solution (démonstration), autre.
@@ -14,11 +17,18 @@ const options = [
   { value: 'autre', label: 'Autre demande' },
 ]
 
-/** Formulaire « Parlons de votre projet » : prépare un e-mail vers Excelcis Group. */
+/** Formulaire « Parlons de votre projet » : envoi par le serveur (captcha) ou via WhatsApp. */
 export function ProjectForm({ defaultService }: { defaultService?: string }) {
   const [params] = useSearchParams()
   const initial = defaultService ?? params.get('service') ?? 'diagnostic'
-  const [submitted, setSubmitted] = useState(false)
+  const [submitted, setSubmitted] = useState<false | 'email' | 'whatsapp'>(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState<SendError | null>(null)
+  const [captchaToken, setCaptchaToken] = useState('')
+  const [captchaAnswer, setCaptchaAnswer] = useState('')
+  const [captchaKey, setCaptchaKey] = useState(0)
+  const [trap, setTrap] = useState('')
+  const onToken = useCallback((t: string) => setCaptchaToken(t), [])
   const [form, setForm] = useState({
     name: '',
     organization: '',
@@ -42,10 +52,33 @@ export function ProjectForm({ defaultService }: { defaultService?: string }) {
     form.message,
   ].join('\n')
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(`Projet : ${label}`)}&body=${encodeURIComponent(body)}`
-    setSubmitted(true)
+    if (sending) return
+    setSending(true)
+    setError(null)
+    const res = await sendContact({
+      type: 'projet',
+      name: form.name,
+      organization: form.organization,
+      email: form.email,
+      phone: form.phone,
+      subject: label,
+      message: form.message,
+      website: trap,
+      captchaToken,
+      captchaAnswer,
+    })
+    setSending(false)
+    if (res.ok) {
+      setSubmitted('email')
+      return
+    }
+    setError(res.error)
+    if (res.error === 'captcha') {
+      setCaptchaAnswer('')
+      setCaptchaKey((k) => k + 1)
+    }
   }
 
   // Variante WhatsApp : le canal le plus utilisé au Cameroun
@@ -53,7 +86,7 @@ export function ProjectForm({ defaultService }: { defaultService?: string }) {
     const formEl = e.currentTarget.form
     if (formEl && !formEl.reportValidity()) return
     window.open(`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Bonjour Excelcis Group,\n\n${body}`)}`, '_blank', 'noopener')
-    setSubmitted(true)
+    setSubmitted('whatsapp')
   }
 
   if (submitted) {
@@ -61,11 +94,21 @@ export function ProjectForm({ defaultService }: { defaultService?: string }) {
       <div className={styles.success}>
         <p className={styles.successTitle}>Merci !</p>
         <p className={styles.successText}>
-          Votre demande est prête dans votre messagerie ou dans WhatsApp : il ne reste qu'à l'envoyer, et nous vous
-          recontactons rapidement. Vous pouvez aussi nous appeler au {company.phones[0].label}.
+          {submitted === 'email'
+            ? 'Votre demande nous a bien été transmise. Nous vous répondons rapidement, par e-mail ou par téléphone.'
+            : "Votre message est prêt dans WhatsApp : il ne reste qu'à l'envoyer, et nous vous recontactons rapidement."}{' '}
+          Vous pouvez aussi nous appeler au {company.phones[0].label}.
         </p>
-        <Button variant="outline" size="sm" onClick={() => setSubmitted(false)}>
-          Modifier ma demande
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            setSubmitted(false)
+            setCaptchaAnswer('')
+            setCaptchaKey((k) => k + 1)
+          }}
+        >
+          {submitted === 'email' ? 'Envoyer une autre demande' : 'Modifier ma demande'}
         </Button>
       </div>
     )
@@ -74,6 +117,10 @@ export function ProjectForm({ defaultService }: { defaultService?: string }) {
   return (
     <div className={styles.wrapper}>
       <form className={styles.form} onSubmit={handleSubmit}>
+        <div className={styles.trap} aria-hidden="true">
+          <label htmlFor="pf-website">Ne pas remplir</label>
+          <input id="pf-website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+        </div>
         <div className={styles.row}>
           <div className={styles.field}>
             <label htmlFor="pf-name" className={styles.label}>Nom complet</label>
@@ -107,16 +154,25 @@ export function ProjectForm({ defaultService }: { defaultService?: string }) {
           <textarea id="pf-message" className={styles.textarea} rows={5} required value={form.message} onChange={set('message')}
             placeholder="Décrivez votre situation, vos objectifs et vos délais…" />
         </div>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-          <Button type="submit" variant="primary" size="lg">
-            Envoyer par e-mail
+        <Captcha id="pf-captcha" answer={captchaAnswer} onAnswer={setCaptchaAnswer} onToken={onToken} reloadKey={captchaKey} />
+        {error && (
+          <p className={styles.error} role="alert">
+            {sendErrorMessages[error]}{' '}
+            {error !== 'captcha' && error !== 'trop_rapide' && (
+              <a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>
+            )}
+          </p>
+        )}
+        <div className={styles.actionsRow}>
+          <Button type="submit" variant="primary" size="lg" disabled={sending || !captchaToken}>
+            {sending ? 'Envoi en cours…' : 'Envoyer la demande'}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </Button>
           <Button type="button" variant="outline" size="lg" onClick={sendWhatsApp}>
             Envoyer par WhatsApp
           </Button>
         </div>
-        <p style={{ margin: '12px 0 0', fontSize: 13, opacity: 0.75 }}>
+        <p className={styles.note}>
           Vos informations servent uniquement à vous recontacter.
         </p>
       </form>

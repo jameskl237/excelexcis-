@@ -1,0 +1,76 @@
+.captcha {
+  margin: 4px 0 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--navy);
+  background: var(--bg-alt);
+}
+
+.label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.imageBox {
+  width: 180px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.imageBox img {
+  display: block;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.refresh {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.refresh:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.input {
+  width: 120px;
+  font-family: inherit;
+  font-size: 16px;
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-hover);
+  background: #fff;
+  color: var(--text-h);
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
