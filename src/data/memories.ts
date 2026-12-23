@@ -5,8 +5,9 @@ import type { FormationReport } from './formationReports'
 export interface FormationMeta {
   title: string
   client: string
-  date: string // AAAA-MM-JJ, pour le tri
-  periode: string
+  /** AAAA-MM-JJ, pour le tri ; absente si la date n'est pas confirmée */
+  date?: string
+  periode?: string
   partenaire?: string
   intro?: string
   /** Toujours affichée en premier (réalisation mise en avant) */
@@ -23,6 +24,14 @@ export interface Formation {
 }
 
 const folderMeta: Record<string, FormationMeta> = {
+  // Date et lieu à compléter
+  'initiation-a-l-archivage-conseil-constitutionnel': {
+    title: "Initiation à l'archivage avec le Conseil Constitutionnel",
+    client: 'Conseil Constitutionnel',
+    partenaire: 'cabinet Green Light',
+    intro:
+      "Séminaire de formation « Initiation à l'archivage » avec le Conseil Constitutionnel, aux côtés du cabinet Green Light, spécialiste de la gouvernance documentaire. Séance de travail en salle, puis remise des attestations aux participants.",
+  },
   'seminaire-administration-zero-papier-cdec-2026': {
     title: 'Séminaire « Administration zéro papier » avec la CDEC',
     client: 'CDEC',

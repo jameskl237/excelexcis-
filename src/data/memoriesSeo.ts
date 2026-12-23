@@ -10,6 +10,7 @@ const cut = (s: string, max = 155) => {
 
 /** Titres courts, avec les mots que les gens cherchent. */
 const titles: Record<string, string> = {
+  'initiation-a-l-archivage-conseil-constitutionnel': "Initiation à l'archivage, Conseil Constitutionnel",
   'seminaire-administration-zero-papier-cdec-2026': 'Séminaire « Administration zéro papier » à la CDEC',
   'formation-ged-et-archivage-electronique-sonara-2026': 'Formation GED et archivage électronique, SONARA',
   'archives-et-bibliotheque-numeriques-cnpbm-2025': 'Alfresco, PMB et numérisation au CNPBM',
@@ -33,7 +34,7 @@ export const memoriesSeo: MemorySeo[] = formations
       f.report
         ? `${f.report.periode}, ${f.report.lieu}. ${f.report.objectifGeneral}`
         : f.meta?.intro
-          ? `${f.meta.periode}. ${f.meta.intro}`
+          ? [f.meta.periode, f.meta.intro].filter(Boolean).join('. ')
           : `Retour en images : ${f.title}.`,
     ),
     image: f.images[0],

@@ -224,7 +224,7 @@ export function MemoriesDetail() {
         titleAs="h1"
         eyebrow={report ? `Formation · ${report.client}` : meta ? `Formation · ${meta.client}` : 'Formation'}
         title={formation.title}
-        subtitle={report ? `${report.periode} · ${report.lieu}` : meta ? (meta.partenaire ? `${meta.periode} · Avec le ${meta.partenaire}` : meta.periode) : 'Retour en images sur cette formation'}
+        subtitle={report ? `${report.periode} · ${report.lieu}` : meta ? [meta.periode, meta.partenaire && `Avec le ${meta.partenaire}`].filter(Boolean).join(' · ') : 'Retour en images sur cette formation'}
       >
         <div className={styles.top}>
           <Button as="link" to="/formations" variant="outline" size="sm">
