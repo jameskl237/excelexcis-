@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 
 export function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(() => matchMedia(query).matches)
+  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && matchMedia(query).matches)
 
   useEffect(() => {
     const mql = matchMedia(query)

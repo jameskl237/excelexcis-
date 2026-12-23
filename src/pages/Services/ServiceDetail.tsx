@@ -30,7 +30,7 @@ export function ServiceDetail() {
               name: service.title,
               description: service.summary,
               serviceType: service.title,
-              provider: { '@type': 'ProfessionalService', name: 'Excelcis Group', url: SITE_URL },
+              provider: { '@type': 'ProfessionalService', '@id': `${SITE_URL}/#organization`, name: 'Excelcis Group', url: `${SITE_URL}/` },
               areaServed: ['Cameroun', 'Afrique', 'International'],
               url: `${SITE_URL}/services/${service.slug}`,
             },

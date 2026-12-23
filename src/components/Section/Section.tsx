@@ -9,13 +9,15 @@ interface SectionProps {
   className?: string
   eyebrow?: string
   title?: string
+  /** « h1 » quand la section porte le titre principal de la page */
+  titleAs?: 'h1' | 'h2'
   subtitle?: string
   variant?: 'default' | 'alt' | 'glass'
   /** Photo d'arrière-plan voilée de bleu marine (remplace le fond clair) */
   photo?: Photo
 }
 
-export function Section({ id, children, className, eyebrow, title, subtitle, variant = 'default', photo }: SectionProps) {
+export function Section({ id, children, className, eyebrow, title, titleAs: Title = 'h2', subtitle, variant = 'default', photo }: SectionProps) {
   return (
     <section id={id} className={cn(styles.section, photo ? styles.photoSection : styles[variant], className)}>
       {photo && (
@@ -32,7 +34,7 @@ export function Section({ id, children, className, eyebrow, title, subtitle, var
             {eyebrow}
           </p>
         )}
-        {title && <h2 className={cn(styles.title, 'rv')}>{title}</h2>}
+        {title && <Title className={cn(styles.title, 'rv')}>{title}</Title>}
         {subtitle && <p className={cn(styles.subtitle, 'rv', 'rv-d1')}>{subtitle}</p>}
         {children}
       </div>

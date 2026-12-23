@@ -4,6 +4,7 @@ export type Theme = 'light' | 'dark'
 
 export function useTheme() {
   const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window === 'undefined') return 'light' // pré-rendu
     const stored = localStorage.getItem('theme')
     if (stored === 'light' || stored === 'dark') return stored
     return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'

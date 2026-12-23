@@ -5,6 +5,8 @@ import { Helmet } from 'react-helmet-async'
 import { Section } from '../../components/Section/Section'
 import { Button } from '../../components/Button/Button'
 import { getFormationBySlug } from '../../data/memories'
+import { memorySeoFor } from '../../data/memoriesSeo'
+import { Seo, SITE_URL } from '../../components/Seo'
 import type { FormationReport } from '../../data/formationReports'
 import { OrderForm } from '../../components/OrderForm/OrderForm'
 import styles from './MemoriesDetail.module.css'
@@ -187,17 +189,39 @@ export function MemoriesDetail() {
   }
 
   const { report, meta } = formation
+  const seo = memorySeoFor(formation.slug)
+  const url = `${SITE_URL}/memories/${formation.slug}`
 
   return (
     <>
+      {seo && <Seo {...seo} />}
       <Helmet>
-        <title>{`Excelcis Group — ${formation.title}`}</title>
-        <meta
-          name="description"
-          content={report ? `${formation.title} — ${report.client}, ${report.periode}` : meta ? `${formation.title} — ${meta.periode}. ${meta.intro ?? 'Retour en images.'}` : `Retour en images sur ${formation.title}`}
-        />
+        <script type="application/ld+json">{JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Article',
+              headline: formation.title,
+              description: seo?.description,
+              image: formation.images.slice(0, 3).map((i) => `${SITE_URL}${i}`),
+              inLanguage: 'fr',
+              mainEntityOfPage: url,
+              author: { '@id': `${SITE_URL}/#organization` },
+              publisher: { '@id': `${SITE_URL}/#organization` },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: 'Réalisations', item: `${SITE_URL}/memories` },
+                { '@type': 'ListItem', position: 3, name: formation.title, item: url },
+              ],
+            },
+          ],
+        })}</script>
       </Helmet>
       <Section
+        titleAs="h1"
         eyebrow={report ? `Formation · ${report.client}` : meta ? `Formation · ${meta.client}` : 'Formation'}
         title={formation.title}
         subtitle={report ? `${report.periode} · ${report.lieu}` : meta ? (meta.partenaire ? `${meta.periode} · Avec le ${meta.partenaire}` : meta.periode) : 'Retour en images sur cette formation'}

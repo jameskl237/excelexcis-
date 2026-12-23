@@ -19,8 +19,8 @@ export function Seo({ title, description, path, image, noindex }: SeoProps) {
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={url} />
-      {noindex && <meta name="robots" content="noindex" />}
+      {/* Page introuvable : pas d'adresse canonique, sinon Google la confond avec l'accueil */}
+      {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
