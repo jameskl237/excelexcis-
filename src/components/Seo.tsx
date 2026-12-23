@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 
 export const SITE_URL = 'https://excelcisgroup.com'
-export const DEFAULT_OG = `${SITE_URL}/og-image.jpg?v=2`
+export const DEFAULT_OG = `${SITE_URL}/og-image.jpg?v=3`
 
 interface SeoProps {
   title: string

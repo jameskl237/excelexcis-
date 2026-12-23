@@ -40,7 +40,7 @@ async function bodyOf(path) {
 
 function compose(page, body, { noindex = false } = {}) {
   const url = `${SITE}${page.path}`
-  const img = `${SITE}${page.image ?? '/og-image.jpg?v=2'}`
+  const img = `${SITE}${page.image ?? '/og-image.jpg?v=3'}`
   let html = base
   for (const re of managed) html = html.replace(re, '')
   // Dimensions 1200 × 630 : vraies pour les images d'aperçu, pas pour les photos des réalisations
